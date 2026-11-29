@@ -1,5 +1,7 @@
 # Pegue aquí el material de su asignatura
 
+**Es obligatorio:** el agente crea el material a partir de lo que usted ponga aquí; con la carpeta vacía se detiene. Como mínimo, un documento con el **contenido desarrollado** de cada clase (una lista de temas no basta). Recomendados: programa del curso, ejemplos o casos, datos, código, imágenes con fuente y licencia, y bibliografía.
+
 1. Cree una carpeta con el nombre de la asignatura, por ejemplo `documentacion/redes_neuronales/`.
 2. Pegue dentro el material. Si ya lo tiene por semanas, use subcarpetas `semana1/`, `semana2/`…
 

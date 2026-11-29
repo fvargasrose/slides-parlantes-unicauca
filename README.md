@@ -15,6 +15,10 @@ Las slides parlantes funcionan como **videos interactivos que no requieren rende
 
 En el repositorio: [`ejemplos/`](ejemplos/) (clase de Ciencia de Datos con su código fuente, y la clase corta del controlador PID). GitHub no ejecuta los HTML: descargue el paquete y ábralos con doble clic.
 
+## Antes de empezar (obligatorio)
+- **Instale en su computador un agente de IA**: Claude Code, Antigravity, Codex u otro. Un chat web no sirve. Instalación y comandos: sección 5 de la guía.
+- **Ponga la documentación de la asignatura en `documentacion/`**: sin ella el agente no crea el material. Qué documentos entregar: sección 6 de la guía.
+
 ## Uso en 4 pasos
 1. Descargue el paquete (botón **Code → Download ZIP**, o `git clone`) e instale los requisitos.
 2. Pegue su material en [`documentacion/<su-asignatura>/`](documentacion/LEEME.md).
@@ -41,6 +45,9 @@ python nucleo/herramientas/diagnostico.py --voz
 | `guia/` | Guía de uso en Word y PDF |
 | `ejemplos/` | Clases de referencia |
 | `nucleo/` | Motor, reproductor, herramientas, plantilla Unicauca y documentación técnica |
+
+## Versión futura
+Lo anotado para más adelante está en [VERSION_FUTURA.md](VERSION_FUTURA.md).
 
 ## Impronta Unicauca
 El paquete está diseñado para cumplir las [condiciones de material académico Unicauca](nucleo/unicauca/condiciones_material_unicauca.md), compiladas a partir del Manual de Identidad Visual 2024 (versión provisional): fondos de la plantilla oficial sin modificar, portada y cierre oficiales, paleta institucional, Open Sans, encabezado Universidad + Facultad, textos alternativos, subtítulos y créditos.

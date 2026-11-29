@@ -170,8 +170,9 @@ def documento():
     d.add_paragraph('Guía de uso · Slides parlantes', style='Title')
     P('**Universidad del Cauca** · Facultad de Ingeniería Electrónica y Telecomunicaciones\nAutor del paquete: Hermes Fabian Vargas · Para docentes de Ingeniería en Inteligencia Artificial y Ciencia de Datos y de otras asignaturas.')
     figura('portada_ejemplo.png', 'Figura 1. Portada de una clase real generada con el paquete (plantilla oficial Unicauca).', 'Portada azul con el escudo de la Universidad del Cauca, la facultad, el título Explorar los datos, el curso y el docente.', 6.0)
-    P('**Cumple con la impronta Unicauca.** El alcance de esta afirmación está en la sección 12.')
-    P('**Contenido:** 1. Qué son · 2. Ejemplos · 3. Qué necesita · 4. Instalar · 5. Pegar el material · 6. Elegir el asistente · 7. Las tres rondas · 8. Revisar y aprobar · 9. Usar la clase · 10. Desplegar · 11. Problemas frecuentes · 12. Impronta, privacidad y licencia.')
+    P('**Cumple con la impronta Unicauca.** El alcance de esta afirmación está en la sección 13.')
+    P('**Antes de empezar, dos cosas son obligatorias:** (1) un **agente de IA instalado en su computador** (Claude Code, Antigravity, Codex u otro; sección 5) y (2) la **documentación de su asignatura pegada en la carpeta documentacion/** (sección 6). Sin documentación el agente no crea el material.')
+    P('**Contenido:** 1. Qué son · 2. Ejemplos · 3. Qué necesita · 4. Instalar el paquete · 5. Instalar el agente de IA · 6. Documentación obligatoria · 7. Qué ejecutar · 8. Las tres rondas · 9. Revisar y aprobar · 10. Usar la clase · 11. Desplegar · 12. Problemas frecuentes · 13. Impronta, privacidad y licencia.')
     salto()
 
     H('1. ¿Qué son las slides parlantes?')
@@ -200,13 +201,14 @@ def documento():
     figura('diapositiva_ejemplo.png', 'Figura 6. Una diapositiva de contenido: poco texto, una gráfica que se explica con la voz.', 'Diagrama de caja de horas de estudio sobre la plantilla Unicauca.', 5.6)
 
     H('3. Qué necesita')
-    tabla([['Requisito', 'Para qué', 'Dónde'], ['Un asistente de IA que lea archivos y ejecute comandos', 'Es quien hace las preguntas y construye', 'Sección 6'],
+    tabla([['Requisito', 'Para qué', 'Dónde'], ['OBLIGATORIO: un agente de IA instalado en su computador', 'Es quien hace las preguntas y construye', 'Sección 5'],
+           ['OBLIGATORIO: documentación de la asignatura en documentacion/', 'Es la base del material', 'Sección 6'],
            ['Python 3.9 o posterior', 'Figuras, Word, PowerPoint y voz', 'python.org/downloads'], ['Node.js (versión LTS)', 'Armar el archivo HTML', 'nodejs.org'],
            ['Google Chrome o Microsoft Edge', 'Capturas y comprobaciones', 'google.com/chrome'], ['Internet', 'El asistente de IA y la voz', ''],
            ['Word y PowerPoint, o LibreOffice', 'Revisar el guion y las diapositivas', '']], [2.5, 2.4, 1.5])
     P('Los asistentes de IA pueden requerir cuenta, suscripción o pago según el proveedor.')
 
-    H('4. Instalar (una sola vez)')
+    H('4. Instalar el paquete y sus requisitos (una sola vez)')
     num([f'Descargue el paquete: en la página del repositorio, botón **Code → Download ZIP**, y descomprímalo en una carpeta suya. (Si sabe usar git: git clone {REPO}.git)',
          'Instale Python (en Windows marque **Add python.exe to PATH**), Node.js LTS y, si no tiene, Chrome.',
          'Abra una terminal **dentro de la carpeta del paquete** y ejecute los comandos de su sistema.'])
@@ -214,29 +216,75 @@ def documento():
     P('Linux y Mac:', True); codigo('python3 -m pip install -r requirements.txt\npython3 nucleo/herramientas/diagnostico.py --voz')
     P('Debe terminar con **«Todo listo»**. Si su sistema no permite instalar paquetes con pip (entorno gestionado), use un entorno virtual o pida ayuda al asistente. También puede pedirle que haga esta instalación; revise y apruebe cada comando.')
 
-    H('5. Pegue su material')
-    P('Cree una carpeta con el nombre de la asignatura dentro de **documentacion/** y pegue allí sus archivos. Si ya están por semanas, use subcarpetas semana1, semana2…')
-    figura('carpetas.png', 'Figura 7. Dónde pegar el material.', 'Árbol de carpetas: dentro de documentacion se crea una carpeta por asignatura con subcarpetas por semana.', 6.0)
-    tabla([['Tipo', 'Formatos'], ['Texto', '.txt .md .tex .rst .html'], ['Word, PDF, PowerPoint', '.docx .pdf .pptx (incluye notas del orador)'],
+    H('5. Instale un agente de IA en su computador (obligatorio)')
+    P('**Le recomendamos instalar localmente un agente de IA**, como **Claude Code**, **Antigravity** o **Codex**. «Local» significa que el programa se instala en su computador y puede abrir la carpeta del paquete, leer y escribir archivos y ejecutar comandos. **Un chat en la página web (ChatGPT, Claude o Gemini en el navegador) no sirve** para este proceso. El modelo de IA funciona en los servidores del proveedor: se necesita internet y una cuenta.')
+    P('**Basta con instalar uno.** Cada uno ofrece aplicación de escritorio (con ventanas) o versión de terminal. Si no suele usar la terminal, empiece por la aplicación.')
+    P('Pasos y comandos tomados de las páginas oficiales el 29-11-2026. Pueden cambiar: si algo difiere, siga la página oficial. Copie los comandos solo de esta guía o de esas páginas.')
+
+    H('Opción A · Claude Code (Anthropic)', 2)
+    P('**Cuenta:** requiere plan Pro, Max, Ultra, Team o Enterprise, o una cuenta de Console. El plan gratuito no lo incluye. **Equipo:** Windows 10 (1809) o posterior, macOS 13 o posterior, o Linux (p. ej. Ubuntu 20.04+); 4 GB de RAM o más.')
+    P('**Aplicación de escritorio** (Windows y Mac): descárguela desde la página oficial, instálela, inicie sesión y entre en la pestaña **Code**.')
+    P('**Terminal · Windows (PowerShell):**'); codigo('irm https://claude.ai/install.ps1 | iex')
+    P('**Terminal · Mac y Linux:**'); codigo('curl -fsSL https://claude.ai/install.sh | bash')
+    P('Compruebe con claude --version. La primera vez que ejecute claude se abrirá el navegador para iniciar sesión.')
+    enlace('Instrucciones oficiales', 'https://code.claude.com/docs/en/setup')
+
+    H('Opción B · Antigravity (Google)', 2)
+    P('**Cuenta:** cuenta personal de Google (hay planes Free, Plus, Pro y Ultra) o la opción de cuenta empresarial (Gemini Enterprise / Google Cloud). La página de planes indica que los planes de Google Workspace no incluyen planes de Antigravity: téngalo en cuenta con una cuenta institucional. **Equipo (aplicación):** Windows 10 de 64 bits o posterior, macOS 13 o posterior, o Linux con glibc 2.28 o posterior.')
+    P('**Aplicación:** descárguela, instálela, inicie sesión y cree el proyecto con **New Project → Add Folder → Create**, eligiendo la carpeta del paquete. En Linux se descarga un .tar.gz que se descomprime para ejecutar ./Antigravity.')
+    P('**Terminal · Windows (PowerShell):**'); codigo('irm https://antigravity.google/cli/install.ps1 | iex')
+    P('**Terminal · Mac y Linux:**'); codigo('curl -fsSL https://antigravity.google/cli/install.sh | bash')
+    P('Compruebe con agy --version. Se abre con el comando agy.')
+    enlace('Descarga oficial', 'https://antigravity.google/download'); enlace('Instrucciones oficiales', 'https://antigravity.google/docs/getting-started')
+
+    H('Opción C · Codex (OpenAI / ChatGPT)', 2)
+    P('**Cuenta:** al abrirlo por primera vez, inicie sesión con ChatGPT u otro método que ofrezca. Confirme en la página oficial qué plan lo incluye y los requisitos del equipo.')
+    P('**Terminal · Mac y Linux:**'); codigo('curl -fsSL https://chatgpt.com/codex/install.sh | sh')
+    P('Se abre con el comando codex. Hay aplicación de escritorio para Mac (Apple Silicon). **Para Windows**, y para la aplicación en otros sistemas, siga las instrucciones vigentes de la página oficial.')
+    enlace('Instrucciones oficiales', 'https://developers.openai.com/codex')
+
+    P('**Otros agentes** (por ejemplo Cursor o Gemini CLI) pueden servir si abren una carpeta y ejecutan comandos.')
+    P('**Estado de las pruebas:** las herramientas del paquete se probaron en Linux y Windows desde Claude Code. No se probaron los instaladores anteriores, ni la conversación completa con agente.md en ningún agente, ni el paquete en Codex o Antigravity.')
+
+    H('6. Documentación en la carpeta (obligatoria)')
+    P('**Para que el agente cree el material, usted debe poner la documentación de la asignatura en la carpeta documentacion/.** No basta con escribir el nombre del tema en el chat: si la carpeta está vacía, el agente se detiene y la pide. Las clases se construyen a partir de lo que usted entregue.')
+    P('**Lo mínimo:** al menos un documento **con el contenido desarrollado** de cada clase que quiera construir (apuntes, capítulo, guía o presentación). Un índice o una lista de temas no alcanza.')
+    tabla([['Qué documentación', 'Para qué la usa el agente', '¿Necesaria?'],
+           ['Contenido de cada semana o clase: apuntes, capítulos, guías, presentaciones', 'Explicaciones, definiciones, diapositivas y guion', 'Sí, obligatoria'],
+           ['Programa o microcurrículo: temas por semana, resultados de aprendizaje', 'Repartir las clases y fijar el alcance', 'Muy recomendada'],
+           ['Ejemplos, casos y ejercicios resueltos', 'Los ejemplos de las clases', 'Recomendada'],
+           ['Datos (.csv, .xlsx) y resultados', 'Gráficas y cifras comprobables', 'Si habrá gráficas de datos'],
+           ['Código (.py, .ipynb) con sus datos', 'Mostrarlo y explicarlo', 'Si el tema usa código'],
+           ['Imágenes, figuras y fotos, con su fuente y licencia', 'Figuras de las diapositivas', 'Opcional'],
+           ['Bibliografía y enlaces citados', 'Diapositiva de referencias', 'Recomendada'],
+           ['Notas suyas: enfoque, público, qué incluir o excluir', 'Ajustar el tono y el alcance', 'Opcional']], [2.9, 2.3, 1.2])
+    P('Si falta algo, el agente debe decirlo y marcar [COMPLETAR]. Solo crea ejemplos propios si usted lo autoriza en las preguntas, y deben quedar señalados como ficticios.')
+    H('Cómo organizarla', 2)
+    num(['Entre en la carpeta **documentacion/** del paquete.', 'Cree una carpeta con el nombre de la asignatura.', 'Pegue allí los archivos. Si tiene varias semanas, use subcarpetas semana1, semana2… y deje en la carpeta de la asignatura lo que es común, como el programa.', 'Use nombres que digan qué es cada archivo (por ejemplo, semana2_apuntes_redes.docx).'])
+    figura('carpetas.png', 'Figura 7. Dónde pegar la documentación.', 'Árbol de carpetas: dentro de documentacion se crea una carpeta por asignatura con subcarpetas por semana.', 6.0)
+    tabla([['Tipo de archivo', 'Formatos admitidos'], ['Texto', '.txt .md .tex .rst .html'], ['Word, PDF, PowerPoint', '.docx .pdf .pptx (incluye notas del orador)'],
            ['Imágenes', '.png .jpg .jpeg .gif .webp .svg .bmp .tif'], ['Datos y código', '.csv .xlsx .json .ipynb .py']], [1.8, 4.4])
     B(['Los .doc y .ppt antiguos se deben guardar como .docx y .pptx. Un PDF escaneado puede no leerse. No se procesan audio ni video.',
        '**No pegue datos personales**: listas, notas, exámenes ni claves.',
-       'Cuanto más claro el material (temas por semana, ejemplos, datos), mejor la clase.'])
+       'Use solo material que tenga derecho a usar.'])
 
-    H('6. Elija su asistente de IA y arranque')
-    P('El paquete no depende de una marca. Sirve un asistente que pueda **abrir una carpeta, leer y escribir archivos y ejecutar comandos**. Un chat web común, sin acceso a su carpeta ni a una terminal, no puede completar el proceso.')
-    tabla([['Herramienta', 'Cómo se usa con el paquete'],
-           ['Claude Code (Anthropic)', 'Abra una terminal en la carpeta del paquete, ejecute claude y escriba la frase. También en la aplicación de escritorio, eligiendo la carpeta.'],
-           ['Codex (OpenAI / ChatGPT)', 'Use Codex con acceso local (terminal, aplicación o editor), abra la carpeta y escriba la frase.'],
-           ['Antigravity (Google)', 'Abra la carpeta del paquete como proyecto o espacio de trabajo y escriba la frase en el panel del agente.'],
-           ['Otros agentes (p. ej. Cursor, Gemini CLI)', 'Mismo principio: abrir la carpeta y escribir la frase.']], [2.0, 4.4])
-    enlace('Claude Code', 'https://code.claude.com/docs/en/overview'); enlace('Codex', 'https://developers.openai.com/codex'); enlace('Antigravity', 'https://antigravity.google')
-    P('**Estado de las pruebas:** las herramientas del paquete se probaron en Linux y Windows desde Claude Code. La conversación completa con el agente no se ha probado en Codex, Antigravity ni otros; los menús de cada uno cambian, así que consulte su documentación.')
-    P('La frase para empezar es:', True); codigo('Lee agente.md y empecemos')
+    H('7. Qué debe ejecutar para empezar')
+    P('Con los requisitos (sección 4), el agente (sección 5) y la documentación (sección 6) listos:')
+    num(['Compruebe que la documentación está en documentacion/<su-asignatura>/.',
+         '**Si usa una aplicación** (Claude, Antigravity o Codex): abra en ella la carpeta del paquete, la que contiene agente.md.',
+         '**Si usa la terminal:** vaya a esa carpeta y ejecute **uno** de los comandos claude, agy o codex.',
+         'Escriba al agente la frase de arranque y responda sus preguntas.'])
+    P('En los ejemplos se usa Claude Code. Con Antigravity, escriba **agy** en lugar de claude; con Codex, **codex**.')
+    P('Ejemplo en Windows (PowerShell), si descomprimió el ZIP en Documentos. Cambie la ruta si lo guardó en otro sitio (el ZIP suele crear la carpeta slides-parlantes-unicauca-main):')
+    codigo('cd "$HOME\\Documents\\slides-parlantes-unicauca-main"\nclaude')
+    P('Ejemplo en Mac o Linux:')
+    codigo('cd ~/Documents/slides-parlantes-unicauca-main\nclaude')
+    P('**La frase para empezar es** (se escribe dentro del agente, no en la terminal vacía):'); codigo('Lee agente.md y empecemos')
+    P('El agente pedirá permiso para leer archivos o ejecutar comandos. Lea cada solicitud antes de aprobarla. Usted no tiene que ejecutar a mano los programas que construyen las clases: lo hace el agente.')
     chat('chat_inicio.png', [('Usted', 'Lee agente.md y empecemos'), ('Agente', 'Revisé los requisitos y leí documentacion/redes_neuronales (4 archivos).\nEncontré tres temas y una tabla de datos. Un PDF parece escaneado.\nEmpecemos con la ronda 1 de 3.')])
     figura('chat_inicio.png', 'Figura 8. Arranque (esquema ilustrativo).', 'Conversación de ejemplo: el docente escribe Lee agente.md y empecemos y el agente resume el material.', 5.8)
 
-    H('7. Las tres rondas de preguntas')
+    H('8. Las tres rondas de preguntas')
     P('El agente pregunta en el chat y **se detiene** después de cada ronda. Puede contestar con número y letra, o con sus palabras.')
     tabla([['Ronda', 'Sobre qué pregunta'],
            ['1 · Curso y alcance', 'Asignatura, facultad, programa, docente, periodo, cuántas semanas o clases y con qué temas, duración, público, clase piloto'],
@@ -247,7 +295,7 @@ def documento():
     figura('chat_ronda.png', 'Figura 9. Cómo responder (esquema ilustrativo).', 'El agente hace preguntas numeradas con opciones y el docente responde 1a 2a.', 5.8)
     P('No hay datos de portada predefinidos. Lo que usted no informe quedará como **[COMPLETAR]**; el agente no debe inventarlo.')
 
-    H('8. Revise y apruebe')
+    H('9. Revise y apruebe')
     figura('flujo.png', 'Figura 10. El recorrido completo.', 'Ocho pasos: pegar material, lanzar el agente, tres rondas, diapositivas y guion sin voz, revisar, aprobar, slides parlantes y desplegar.')
     P('Antes de generar la voz recibe dos archivos en proyectos/<su-curso>/salida/revision/:')
     B(['**Diapositivas (.pptx):** así se verá cada lámina. Tiene el guion en las notas. Son imágenes: no se editan aquí.',
@@ -259,14 +307,14 @@ def documento():
     P('Cuando esté conforme, escriba claramente: **«Apruebo la generación de las slides parlantes»** (de una clase o de todas). Solo entonces se genera la voz. Si algo cambia después, habrá que aprobar de nuevo.')
     P('Revise con cuidado: **usted es responsable del contenido**. La IA puede equivocarse en conceptos, cifras o referencias.', False)
 
-    H('9. Use y compruebe la clase')
+    H('10. Use y compruebe la clase')
     P('El resultado queda en proyectos/<su-curso>/salida/clases_html/: un HTML por clase y un index.html. Ábralo con doble clic. La clase empieza al pulsar ▶ y pasa sola a la siguiente.')
     figura('indice_local.png', 'Figura 12. Índice generado para el curso de ejemplo.', 'Índice con una clase de la semana 3.', 5.4)
     B(['**Escuche cada clase completa**: el agente no puede oírla. Reporte palabras mal pronunciadas o punteros a destiempo.',
        'Revise el informe verificacion_unicauca.md de cada semana y los pendientes [COMPLETAR].',
        'Si pidió el paquete adicional, encontrará el PPTX y el guion finales en salida/entrega/.'])
 
-    H('10. Dónde desplegar')
+    H('11. Dónde desplegar')
     P('El agente le recomienda una opción según quién deba ver las clases. **No publica nada sin su permiso**, y el inicio de sesión en cada servicio lo hace usted.')
     tabla([['Opción', 'Cuándo conviene', 'Tenga en cuenta'], ['Archivo local', 'Proyectar o revisar', 'Basta con doble clic'],
            ['Moodle (recurso Archivo o Carpeta)', 'Solo para matriculados', 'Pruébelo como estudiante; puede haber límites de tamaño'],
@@ -274,8 +322,10 @@ def documento():
            ['GitHub Pages', 'Si ya usa GitHub', 'Sitio público'], ['Netlify', 'Publicar arrastrando la carpeta', 'Requiere cuenta']], [2.1, 2.2, 2.1])
     P('Los planes y límites de estos servicios pueden cambiar. Los pasos están en nucleo/DESPLIEGUE.md. Antes de publicar, confirme que no haya datos personales y que tenga permiso para difundir las imágenes ajenas.')
 
-    H('11. Problemas frecuentes')
-    tabla([['Si pasa esto', 'Haga esto'], ['«py» o «python» no se reconoce', 'Reinstale Python marcando Add to PATH y abra una terminal nueva'],
+    H('12. Problemas frecuentes')
+    tabla([['Si pasa esto', 'Haga esto'], ['El agente dice que la carpeta está vacía', 'Pegue la documentación en documentacion/<asignatura>/ y revise que abrió la carpeta correcta'],
+           ['«claude», «agy» o «codex» no se reconoce', 'Cierre y abra la terminal; si sigue, revise la instalación en la página oficial'],
+           ['«py» o «python» no se reconoce', 'Reinstale Python marcando Add to PATH y abra una terminal nueva'],
            ['No encuentra Node.js', 'Instale la versión LTS y reinicie la terminal y el asistente'],
            ['No encuentra Chrome', 'Instale Chrome o Edge, o defina la variable CHROME_PATH'],
            ['Falla la voz', 'Revise internet y cortafuegos; pip install -U edge-tts. Es un servicio externo y podría cambiar'],
@@ -284,7 +334,7 @@ def documento():
            ['El asistente se saltó las preguntas', 'Escriba: «Vuelve a leer agente.md y empieza por la ronda 1»'],
            ['Un PDF sale vacío', 'Es escaneado: pegue una versión con texto o el Word original']], [2.5, 3.9])
 
-    H('12. Impronta Unicauca, privacidad y licencia')
+    H('13. Impronta Unicauca, privacidad y licencia')
     H('Impronta Unicauca', 2)
     P('**El paquete cumple con la impronta Unicauca** según las condiciones de material académico incluidas en nucleo/unicauca/, compiladas a partir del Manual de Identidad Visual 2024 (versión provisional):')
     B(['Fondos de la plantilla oficial sin modificar, con portada y cierre oficiales.', 'Paleta institucional, tipografía Open Sans y tamaños mínimos legibles.',
