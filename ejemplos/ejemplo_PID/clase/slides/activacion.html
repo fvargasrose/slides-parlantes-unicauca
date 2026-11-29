@@ -1,0 +1,21 @@
+<section id="activacion" data-fondo="contenido_rojo" style="font-family:'Open Sans', Arial, sans-serif;color:#222222;padding:60px 200px 110px 128px;display:flex;flex-direction:column;gap:26px">
+<p data-aux style="font-size:26px;letter-spacing:3px;text-transform:uppercase;color:#AD0000;font-weight:700">Para empezar</p>
+<h2 style="font-size:60px;font-weight:700;line-height:1.1;color:#001282">¿Qué hace el controlador dentro del lazo?</h2>
+<div style="display:flex;gap:48px;align-items:center;flex:1;min-height:0">
+<div style="width:560px;display:flex;flex-direction:column;gap:26px">
+<p style="font-size:36px;line-height:1.3"><b>Mide</b> la VP.</p>
+<p style="font-size:36px;line-height:1.3"><b>Compara</b> con el SP.</p>
+<p style="font-size:36px;line-height:1.3"><b>Decide</b> el EC que va a la válvula.</p>
+<p style="font-size:36px;line-height:1.3;color:#AD0000;font-weight:700">¿Y si el sensor falla?</p>
+</div>
+<figure style="display:flex;flex-direction:column;gap:10px"><img src="fig:lazo" alt="Diagrama de bloques del lazo realimentado: SP, comparador, ley PID, válvula, intercambiador y transmisor TT-101 que devuelve la VP al comparador" style="width:984px;height:388px;object-fit:contain;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:12px"><figcaption data-aux style="font-size:24px;color:#555555">Elaboración propia con el simulador Laboratorio PID.</figcaption></figure>
+</div>
+<p data-aux style="position:absolute;left:128px;bottom:40px;width:1500px;font-size:24px;color:#555555">Instrumentación Industrial · El controlador PID · 3</p>
+<aside>Este es el lazo de control que vamos a usar toda la clase. Recorrámoslo con el puntero.
+
+Entra el punto de consigna, el SP: la temperatura que queremos. El comparador, el círculo, le resta la VP medida y produce el error. El error entra a la ley de control PID, que calcula el esfuerzo de control, EC. El EC mueve la válvula de vapor, y la válvula calienta el intercambiador. La temperatura de salida la mide el transmisor TT-101 y la devuelve al comparador. Por eso el lazo se llama realimentado.
+
+Arriba aparecen los disturbios: cambios de caudal que nadie controla, pero que el lazo debe compensar.
+
+Ahora una pregunta para pensar antes de seguir. Supongan que el transmisor se daña y marca siempre 60 grados. ¿Qué hará el controlador? Piénsenlo un momento. El controlador cree que falta calor y abre la válvula al máximo, aunque el agua ya esté hirviendo. El lazo solo es tan bueno como su medición.</aside>
+</section>

@@ -1,0 +1,25 @@
+{
+  "curso": "[COMPLETAR: asignatura]",
+  "codigo": "",
+  "facultad": "[COMPLETAR: facultad]",
+  "programa": "[COMPLETAR: programa]",
+  "docente": "[COMPLETAR: docente]",
+  "periodo": "[COMPLETAR: periodo]",
+  "anio": 2027,
+  "licencia": "[COMPLETAR: licencia]",
+  "unidad": "Semana",
+  "saludo": "Bienvenidos, estudiantes de la Universidad del Cauca.",
+  "nota_ia": "Generado por IA bajo supervisión del profesor",
+  "nota_datos": "",
+  "fuentes_del_guion": "del material entregado por el docente",
+  "asistente_ia": "[COMPLETAR: asistente de IA]",
+  "voz": "es-CO-SalomeNeural",
+  "voz_nombre": "Salomé · Colombia",
+  "voz_velocidad": "+0%",
+  "fondo": "contenido_rojo",
+  "pasos": [],
+  "descripcion_indice": "",
+  "unidades": [
+    {"num": 1, "titulo": "[COMPLETAR: tema de la semana 1]"}
+  ]
+}

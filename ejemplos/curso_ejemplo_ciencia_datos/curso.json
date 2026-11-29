@@ -1,0 +1,23 @@
+{
+  "curso": "Introducción a la Ciencia de Datos",
+  "codigo": "ICD_2",
+  "facultad": "Facultad de Ingeniería Electrónica y Telecomunicaciones",
+  "programa": "Ingeniería en Inteligencia Artificial y Ciencia de Datos",
+  "docente": "Hermes Fabian Vargas",
+  "periodo": "[COMPLETAR: periodo]",
+  "anio": 2027,
+  "licencia": "CC BY-NC-SA 4.0",
+  "unidad": "Semana",
+  "saludo": "Bienvenidos, estudiantes de Ingeniería en Inteligencia Artificial y Ciencia de Datos de la Universidad del Cauca.",
+  "nota_ia": "Generado por IA bajo supervisión del profesor",
+  "nota_datos": "Todos los datos son ficticios.",
+  "fuentes_del_guion": "del capítulo de la semana",
+  "asistente_ia": "Claude",
+  "voz": "es-CO-SalomeNeural",
+  "voz_nombre": "Salomé · Colombia",
+  "voz_velocidad": "+0%",
+  "fondo": "contenido_rojo",
+  "pasos": ["Pregunta", "Datos", "Preparar", "Explorar", "Analizar", "Comunicar"],
+  "descripcion_indice": "Ejemplo del paquete: la clase de la semana 3. Todos los datos son ficticios.",
+  "unidades": []
+}

@@ -1,0 +1,860 @@
+<title>__TITULO__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Sala de proyección: escenario 1920×1080 escalado al centro, barra de mando abajo.
+   Versión Universidad del Cauca: azul institucional #001282, Open Sans, puntero con
+   complementarios de la paleta (foco #F8AE15, láser #E52724). */
+:root{
+  color-scheme:dark;
+  --bg:#001282; --panel:#002A9E; --panel2:#0051C6; --line:#3350B8;
+  --fg:#FFFFFF; --muted:#C9D3F2; --accent:#0051C6; --accent2:#16A8E1;
+  --hi:#F8AE15; --hi-ink:#1E1604; --laser:#E52724; --dim:rgba(0,6,40,.58);
+  --f-ui:'Open Sans',Arial,Helvetica,sans-serif;
+  --f-disp:'Open Sans',Arial,Helvetica,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 0;box-sizing:border-box}
+#wrap{position:relative;flex:1;min-height:0}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#camera{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#slide{position:absolute;inset:0;transition:opacity .28s ease}
+#slide.out{opacity:0}
+/* Lo que el tipo Slides daba por hecho, para que las diapositivas se vean igual */
+#slide section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+#slide section *{margin:0;box-sizing:border-box}
+#slide section aside{display:none}
+#slide table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden}
+#slide th{background:#001282;color:#FFFFFF;text-align:left;padding:16px 24px;font-weight:600}
+#slide td{padding:14px 24px;border-bottom:1px solid #D3DCE2}
+#slide ol,#slide ul{padding-left:42px;display:flex;flex-direction:column;gap:6px}
+#slide a{color:inherit}
+#slide x-connector{display:block;align-self:center;position:relative;height:0;border:0 solid currentColor;border-top-style:solid}
+#slide x-connector::after{content:"";position:absolute;right:-2px;top:-11px;border-left:18px solid currentColor;border-top:10px solid transparent;border-bottom:10px solid transparent}
+/* Capa de señalización (fuera de la cámara: no se deforma con el zoom) */
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#trail{position:absolute;inset:0}
+#spot{position:absolute;left:0;top:0;border:5px solid var(--hi);box-shadow:0 0 0 4000px var(--dim),0 0 28px rgba(248,174,21,.55);opacity:0}
+#laser{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0 16%,var(--laser) 34%,rgba(229,39,36,.35) 55%,rgba(229,39,36,0) 72%);opacity:0;transition:opacity .25s}
+#cursor{position:absolute;left:0;top:0;width:60px;height:60px;opacity:0;transition:opacity .25s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.ripple{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:4px solid var(--hi);animation:rip .7s ease-out forwards}
+@keyframes rip{from{transform:scale(.4);opacity:1}to{transform:scale(3.4);opacity:0}}
+.lbl{position:absolute;z-index:3;left:0;top:0;padding:10px 20px;border-radius:12px;background:var(--hi);color:var(--hi-ink);font:700 30px/1.15 var(--f-ui);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:lblin .35s ease-out}
+.lbl-dot{position:absolute;z-index:3;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:4px solid var(--hi);background:rgba(248,174,21,.25);box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+@keyframes lblin{from{transform:scale(.8)}}
+.dbg{position:absolute;border:3px dashed #FF2BD6;border-radius:6px;pointer-events:none}
+.dbg b{position:absolute;left:-3px;top:-30px;background:#FF2BD6;color:#fff;font:700 18px var(--f-mono);padding:1px 6px;border-radius:4px;white-space:nowrap}
+#subs{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);max-width:1560px;padding:16px 30px;border-radius:14px;background:rgba(0,10,60,.86);color:#FFFFFF;font:500 36px/1.32 var(--f-ui);text-align:center;text-wrap:balance}
+#subs:empty{display:none}
+#subs .w{border-radius:6px;transition:background-color .08s,color .08s}
+#subs .w.on{background:#F8AE15;color:#0B1446;box-shadow:0 0 0 4px #F8AE15}
+#hint{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:40px;border:0;background:var(--hi);color:var(--hi-ink);font:700 17px var(--f-ui);cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(248,174,21,.18)}}
+#gate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;padding:18px 30px;border-radius:40px;border:0;background:var(--hi);color:var(--hi-ink);font:700 22px var(--f-ui);cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#note{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 18px;border-radius:10px;background:var(--panel2);color:var(--fg);font-size:15px;max-width:90%}
+/* Barra de mando */
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.grp{display:flex;align-items:center;gap:6px}
+.ib{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer;padding:0}
+.ib:hover{background:var(--panel2)}
+.ib[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.ib svg{width:20px;height:20px}
+.ib.play{width:54px;height:54px;border-radius:50%;background:var(--hi);color:var(--hi-ink);border:0}
+.ib.play svg{width:24px;height:24px}
+.info{flex:1;min-width:200px;display:flex;flex-direction:column;gap:7px}
+.info .row{display:flex;gap:10px;align-items:baseline;min-width:0}
+.info .n{font:600 14px var(--f-mono);color:var(--accent2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.info .t{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prog{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--panel);color:var(--muted);font:600 14px var(--f-ui);padding:0 14px;height:40px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+label.sl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:14px var(--f-ui);padding:0 8px;max-width:220px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+/* Portada de inicio */
+#start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,10,60,.72);backdrop-filter:blur(3px);z-index:5;padding:16px}
+#start .card{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:16px;max-height:100%;overflow:auto;box-sizing:border-box}
+#start .eyebrow{font:600 13px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+#start h1{font:700 46px/1 var(--f-disp);text-wrap:balance}
+#start p{font-size:16px;line-height:1.5;color:#E4E9F7}
+#start .btns{display:flex;flex-wrap:wrap;gap:10px}
+#start button{height:48px;padding:0 20px;border-radius:12px;font:700 16px var(--f-ui);cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--fg)}
+#start button.pri{background:var(--hi);color:var(--hi-ink);border-color:var(--hi)}
+#start .keys{font:13px/1.6 var(--f-mono);color:var(--muted)}
+#start .warn{color:var(--hi)}
+@media (max-width:700px){#start h1{font-size:34px} .hide-s{display:none!important} #subs{font-size:44px}}
+@media (prefers-reduced-motion:reduce){#slide{transition:none}#hint{animation:none}}
+/* Celular u otra pantalla baja: barra de una sola línea con botones pequeños, para que la diapositiva use el espacio */
+@media (max-height:560px),(max-width:700px){
+  #app{padding-block:4px 0;padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+  #bar{flex:none;flex-wrap:nowrap;gap:6px;padding-block:4px calc(4px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none}
+  #bar::-webkit-scrollbar{display:none}
+  .grp{gap:3px;flex:none}
+  .ib{width:28px;height:28px;border-radius:7px}
+  .ib svg{width:14px;height:14px}
+  .ib.play{width:32px;height:32px}
+  .ib.play svg{width:16px;height:16px}
+  .info{min-width:60px;gap:3px}
+  .info .t,.sl,#selVoice,#selSlide{display:none!important}
+  .info .n{font-size:11px}
+  .seg{flex:none;border-radius:7px}
+  .seg button{height:28px;padding:0 8px;font-size:11px}
+  select{height:28px;font-size:11px;border-radius:7px;padding:0 4px}
+  a.ib.idx{width:auto;padding:0 8px;font-size:11px}
+  a.ib.idx span{display:none}
+  #subs{font-size:44px}
+  #gate{font-size:16px;padding:12px 20px}
+}
+/* Vista limpia para exportar diapositivas como imagen (#foto-<id>) */
+body.foto #bar,body.foto #subs,body.foto #gate,body.foto #hint,body.foto #note,body.foto #start{display:none!important}
+body.foto #app{padding:0}
+body.foto *{transition:none!important;animation:none!important}
+body.foto #stage{border-radius:0;box-shadow:none}
+a.ib.idx{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;text-decoration:none;font:600 14px var(--f-ui)}
+/*__FONDOS__*/
+</style>
+
+<div id="app">
+  <div id="wrap">
+    <div id="stage" aria-live="off">
+      <div id="camera"><div id="slide"></div></div>
+      <div id="fx">
+        <canvas id="trail" width="1920" height="1080"></canvas>
+        <div id="spot"></div>
+        <div id="laser"></div>
+        <svg id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l15.5 10.2-6.8 1.3 4.1 7.6-3 1.6-4.1-7.7L3.6 19.6z" fill="#FFFFFF" stroke="#001282" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <div id="labels"></div>
+        <div id="subs"></div>
+      </div>
+    </div>
+    <button id="hint" hidden>Siguiente diapositiva <span aria-hidden="true">→</span></button>
+    <div id="note" hidden></div>
+    <button id="gate" hidden>▶ Toque para escuchar la clase</button>
+    <div id="start" hidden>
+      <div class="card">
+        <p class="eyebrow">Universidad del Cauca · Clase parlante</p>
+        <h1 id="stTitle"></h1>
+        <p id="stDesc"></p>
+        <div class="btns">
+          <button class="pri" id="goAuto">▶ Iniciar clase</button>
+        </div>
+        <p id="voiceInfo"></p>
+        <p class="keys">Avanza sola. Para ir a su ritmo, use «Manual» en la barra inferior.<br>Espacio: pausa/continúa · ← →: diapositiva · R: repetir · A: modo · C: subtítulos · P: puntero · F: pantalla completa</p>
+      </div>
+    </div>
+  </div>
+  <div id="bar">
+    <div class="grp">
+      <a class="ib idx" id="bIdx" hidden title="Volver al índice"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg><span>Índice</span></a>
+      <button class="ib" id="bPrev" title="Anterior (←)" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib play" id="bPlay" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path id="playIco" fill="currentColor" d="M7 4v16l13-8z"/></svg></button>
+      <button class="ib" id="bNext" title="Siguiente (→)" aria-label="Diapositiva siguiente"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="ib" id="bAgain" title="Repetir diapositiva (R)" aria-label="Repetir diapositiva"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+    </div>
+    <div class="info">
+      <div class="row"><span class="n" id="iN">1 / 1</span><span class="t" id="iT"></span></div>
+      <div class="prog"><i id="iP"></i></div>
+    </div>
+    <div class="seg" role="group" aria-label="Avance">
+      <button id="mAuto" aria-pressed="true" title="Pasa sola a la siguiente (A)">Automático</button>
+      <button id="mMan" aria-pressed="false" title="Espera a que avances (A)">Manual</button>
+    </div>
+    <div class="grp">
+      <label class="sl hide-s" for="selRate">Velocidad</label>
+      <select id="selRate"><option value="0.8">0,8×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.1">1,1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+      <label class="sl hide-s" for="selVoice">Voz</label>
+      <select id="selVoice"></select>
+      <select id="selSlide" aria-label="Ir a diapositiva" class="hide-s"></select>
+    </div>
+    <div class="grp">
+      <button class="ib" id="bCC" aria-pressed="true" title="Subtítulos (C)" aria-label="Subtítulos"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 10.2a2.3 2.3 0 1 0 0 3.6M17 10.2a2.3 2.3 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <button class="ib" id="bPtr" aria-pressed="true" title="Puntero y resaltado (P)" aria-label="Puntero"><svg viewBox="0 0 24 24"><path d="M5 3l13 8.5-5.7 1.1 3.4 6.3-2.5 1.3-3.4-6.4L5.5 17.6z" fill="currentColor"/></svg></button>
+      <button class="ib" id="bFull" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="talk-data">__DATOS__</script>
+<script>
+(() => {
+'use strict';
+const T = JSON.parse(document.getElementById('talk-data').textContent);
+const $ = s => document.querySelector(s);
+const W = 1920, H = 1080;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('parlante:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('parlante:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------- Guion: marcas y frases ---------- */
+// \b de JavaScript solo reconoce letras ASCII: en «más» tomaría la «s» como palabra suelta («má ese»).
+// Se reemplaza por un límite de palabra que entiende tildes y ñ.
+const WB = '(?:(?<![\\p{L}\\p{N}_])(?=[\\p{L}\\p{N}_])|(?<=[\\p{L}\\p{N}_])(?![\\p{L}\\p{N}_]))';
+const LEX = (T.lexicon || []).map(([p, r, f]) => { f = f || 'g'; if (!f.includes('u')) f += 'u'; return [new RegExp(p.split('\\b').join(WB), f), r]; });
+const speakable = s => { for (const [re, r] of LEX) s = s.replace(re, r); return s.replace(/\s+/g, ' ').trim(); };
+
+function splitSents(text) {
+  const out = []; let start = 0;
+  const push = (a, b) => { while (a < b && /\s/.test(text[a])) a++; while (b > a && /\s/.test(text[b - 1])) b--; if (b > a) out.push([a, b]); };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '\n') { push(start, i); start = i + 1; continue; }
+    if ('.!?…'.includes(c)) {
+      let j = i + 1; while (j < text.length && '»"”)'.includes(text[j])) j++;
+      if (j >= text.length || /\s/.test(text[j])) { push(start, j); start = j; i = j - 1; }
+    }
+  }
+  push(start, text.length);
+  return out;
+}
+function splitLong(text, a, b, max) {
+  if (b - a <= max) return [[a, b]];
+  const mid = (a + b) / 2; let best = -1, bd = 1e9; const re = /[;:,]\s/g; re.lastIndex = a; let m;
+  while ((m = re.exec(text)) && m.index < b - 12) { if (m.index < a + 30) continue; const d = Math.abs(m.index - mid); if (d < bd) { bd = d; best = m.index + 1; } }
+  if (best < 0) return [[a, b]];
+  let c = best; while (c < b && /\s/.test(text[c])) c++;
+  return [...splitLong(text, a, best, max), ...splitLong(text, c, b, max)];
+}
+function parseSlide(s) {
+  const marks = s.marks || {}, say = s.say || ''; let clean = '', last = 0, m; const pts = [];
+  const re = /\[\[([\w.-]+)\]\]/g;
+  while ((m = re.exec(say))) { clean += say.slice(last, m.index); pts.push({ pos: clean.length, key: m[1] }); last = re.lastIndex; }
+  clean += say.slice(last);
+  const ranges = []; for (const r of splitSents(clean)) ranges.push(...splitLong(clean, r[0], r[1], T.maxChars || 190));
+  const segs = ranges.map(([a, b]) => ({ text: clean.slice(a, b), a, b, marks: [] }));
+  if (!segs.length) segs.push({ text: '', a: 0, b: 0, marks: [] });
+  for (const p of pts) {
+    const acts = [].concat(marks[p.key] || []);
+    if (!acts.length) { console.warn('Marca sin definir', s.id, p.key); continue; }
+    let k = segs.findIndex(g => p.pos < g.b); if (k < 0) k = segs.length - 1;
+    const g = segs[k], off = Math.max(0, p.pos - g.a);
+    g.marks.push({ frac: off < 8 ? 0 : off / Math.max(1, g.b - g.a), acts, key: p.key });
+  }
+  segs.forEach(g => g.marks.sort((x, y) => x.frac - y.frac));
+  return Object.assign({}, s, { segs });
+}
+const SL = T.slides.map(parseSlide), N = SL.length;
+
+/* ---------- Elementos ---------- */
+const wrap = $('#wrap'), stage = $('#stage'), camera = $('#camera'), slideBox = $('#slide');
+const spotEl = $('#spot'), laserEl = $('#laser'), cursorEl = $('#cursor'), trail = $('#trail'), tctx = trail.getContext('2d');
+const subsEl = $('#subs'), hintEl = $('#hint'), noteEl = $('#note');
+let secEl = null;
+
+function fit() {
+  const w = wrap.clientWidth, h = wrap.clientHeight, s = Math.min(w / W, h / H);
+  stage.style.transform = `translate(${(w - W * s) / 2}px,${(h - H * s) / 2}px) scale(${s})`;
+}
+new ResizeObserver(fit).observe(wrap); fit();
+
+/* ---------- Estado ---------- */
+const st = {
+  i: 0, seg: 0, playing: false, ended: false,
+  // siempre empieza en automático; velocidad inicial definida por el proyecto
+  mode: 'auto', rate: store.get('velocidad', T.rate || 1), subs: store.get('subs', true), fx: store.get('fx', true),
+};
+const cam = { s: 1, x: 0, y: 0, ts: 1, tx: 0, ty: 0 };
+const spot = { target: null, x: 0, y: 0, w: 0, h: 0, ro: 0, op: 0, snap: true };
+const ptr = { kind: null, x: W * .8, y: H * .8, vis: false, anim: null };
+let pts = [];
+
+/* ---------- Geometría: de la marca a coordenadas del lienzo ---------- */
+function rectOf(el) {
+  let x = 0, y = 0, e = el;
+  while (e && e !== secEl) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+// Rectángulo que ocupa la imagen dibujada dentro de su caja <img>, según object-fit (contain, cover o fill).
+// Con cover la imagen desborda la caja (se recorta): el rectángulo puede salir de la caja.
+function figRect(name) {
+  const img = secEl && secEl.querySelector(`img[data-fig="${name}"]`), g = T.figs[name];
+  if (!img || !g) return null;
+  const b = rectOf(img), a = g.aspect || (img.naturalWidth / img.naturalHeight) || 16 / 9;
+  const fit = (getComputedStyle(img).objectFit || 'fill');
+  if (fit === 'fill') return Object.assign({ box: b }, b);
+  const wide = b.w / b.h > a, cover = fit === 'cover';
+  const w = (wide !== cover) ? b.h * a : b.w, h = (wide !== cover) ? b.h : b.w / a;
+  const pos = (getComputedStyle(img).objectPosition || '50% 50%').split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : .5);
+  return { x: b.x + (b.w - w) * pos[0], y: b.y + (b.h - h) * (pos[1] != null ? pos[1] : .5), w, h, box: b };
+}
+// Fotos e imágenes externas: (u, v) en fracción de la imagen (0–1, origen arriba a la izquierda),
+// o píxeles de la imagen original (ipx) convertidos con su tamaño natural.
+function imgMap(a) {
+  const R = figRect(a.fig); if (!R) return null;
+  const g = T.figs[a.fig] || {}, nat = g.px || [1, 1];
+  const uv = (u, v) => ({ x: R.x + u * R.w, y: R.y + v * R.h });
+  return { uv, px: (x, y) => uv(x / nat[0], y / nat[1]), R };
+}
+const isPhoto = a => a.u != null || a.uv || a.ipx || a.irect || a.ipath;
+function figMap(a) {
+  const F = figRect(a.fig); if (!F) return null;
+  const ax = T.figs[a.fig].axes[a.ax || 0]; if (!ax) return null;
+  return (x, y) => ({
+    x: F.x + (ax.pos[0] + (x - ax.xlim[0]) / (ax.xlim[1] - ax.xlim[0]) * ax.pos[2]) * F.w,
+    y: F.y + (1 - (ax.pos[1] + (y - ax.ylim[0]) / (ax.ylim[1] - ax.ylim[0]) * ax.pos[3])) * F.h
+  });
+}
+const padR = (r, p) => ({ x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p });
+function resolve(a) {
+  if (!secEl) return null;
+  if (a.el) {
+    let el = null; try { el = secEl.querySelector(a.el); } catch (e) {}
+    if (!el) return null;
+    return padR(rectOf(el), a.pad != null ? a.pad : 12);
+  }
+  if (a.fig && isPhoto(a)) {
+    const M = imgMap(a); if (!M) return null;
+    const pd = a.pad != null ? a.pad : 6;
+    if (a.uv) return { path: a.uv.map(p => M.uv(p[0], p[1])) };
+    if (a.ipath) return { path: a.ipath.map(p => M.px(p[0], p[1])) };
+    if (a.irect) { const p1 = M.px(a.irect[0], a.irect[1]), p2 = M.px(a.irect[2], a.irect[3]); return padR({ x: p1.x, y: p1.y, w: p2.x - p1.x, h: p2.y - p1.y }, pd); }
+    if (a.ipx) { const p = M.px(a.ipx[0], a.ipx[1]); return { x: p.x, y: p.y, w: 0, h: 0, r: a.r }; }
+    if (Array.isArray(a.u)) { const p1 = M.uv(a.u[0], a.v[0]), p2 = M.uv(a.u[1], a.v[1]); return padR({ x: p1.x, y: p1.y, w: p2.x - p1.x, h: p2.y - p1.y }, pd); }
+    const p = M.uv(a.u, a.v); return { x: p.x, y: p.y, w: 0, h: 0, r: a.r };
+  }
+  if (a.fig) {
+    const map = figMap(a); if (!map) return null;
+    if (a.path) return { path: a.path.map(p => map(p[0], p[1])) };
+    if (Array.isArray(a.x)) {
+      const p1 = map(a.x[0], a.y[1]), p2 = map(a.x[1], a.y[0]);
+      return padR({ x: p1.x, y: p1.y, w: p2.x - p1.x, h: p2.y - p1.y }, a.pad != null ? a.pad : 6);
+    }
+    const p = map(a.x, a.y); return { x: p.x, y: p.y, w: 0, h: 0, r: a.r };
+  }
+  if (a.pathPx) return { path: a.pathPx.map(p => ({ x: p[0], y: p[1] })) };
+  if (a.rect) return padR({ x: a.rect[0], y: a.rect[1], w: a.rect[2], h: a.rect[3] }, a.pad || 0);
+  if (a.at) return { x: a.at[0], y: a.at[1], w: 0, h: 0, r: a.r };
+  return null;
+}
+const center = r => ({ x: r.x + r.w / 2, y: r.y + r.h / 2 });
+const toScr = (x, y) => ({ x: cam.s * x + cam.x, y: cam.s * y + cam.y });
+
+/* ---------- Efectos ---------- */
+function setSpot(r, a) {
+  if (!r || r.path) return;
+  let t;
+  if (!r.w && !r.h) { const rr = r.r || a.r || 58; t = { x: r.x - rr, y: r.y - rr, w: 2 * rr, h: 2 * rr, round: true }; }
+  else t = { x: r.x, y: r.y, w: r.w, h: r.h, round: !!a.round };
+  if (!spot.target || spot.op < .05) spot.snap = true;
+  spot.target = t;
+}
+function setZoom(r, a) {
+  if (!r) { cam.ts = 1; cam.tx = 0; cam.ty = 0; return; }
+  if (r.path) { const xs = r.path.map(p => p.x), ys = r.path.map(p => p.y); r = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; }
+  if (r.w < 40 || r.h < 40) { const c = center(r); r = { x: c.x - 220, y: c.y - 140, w: 440, h: 280 }; }
+  let s = Math.min(a.scale || 2.4, .88 * Math.min(W / r.w, H / r.h)); s = Math.max(s, 1.1);
+  const c = center(r);
+  cam.ts = s; cam.tx = clamp(W / 2 - s * c.x, W - W * s, 0); cam.ty = clamp(H / 2 - s * c.y, H - H * s, 0);
+}
+const ease = f => f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+function animPath(points, dur, fn, done) {
+  const cum = [0]; for (let i = 1; i < points.length; i++) cum.push(cum[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+  ptr.anim = { points, cum, total: cum[cum.length - 1] || 1, t0: performance.now(), dur: reduce ? 1 : dur, fn, done };
+}
+function showPtr(kind) {
+  if (ptr.kind !== kind) { (kind === 'laser' ? cursorEl : laserEl).style.opacity = 0; ptr.kind = kind; }
+  (kind === 'laser' ? laserEl : cursorEl).style.opacity = st.fx ? 1 : 0;
+}
+function point(kind, a) {
+  const r = resolve(a); if (!r) return warnMark(a);
+  const wasVis = ptr.vis && ptr.kind === kind;
+  const first = r.path ? r.path[0] : (r.w || r.h ? center(r) : r);
+  if (!ptr.vis) { ptr.x = first.x + (kind === 'cursor' ? 150 : 0); ptr.y = first.y + (kind === 'cursor' ? 110 : 0); }
+  if (!wasVis) pts = [];
+  ptr.vis = true; showPtr(kind);
+  const from = { x: ptr.x, y: ptr.y };
+  if (r.path) {
+    const len = r.path.reduce((s, p, i) => i ? s + Math.hypot(p.x - r.path[i - 1].x, p.y - r.path[i - 1].y) : 0, 0);
+    const dur = a.dur || clamp(len / 650 * 1000, 1100, 4200);
+    animPath([from, first], 420, ease, () => animPath(r.path, dur, f => f, null));
+  } else {
+    animPath([from, first], a.dur || 760, ease, () => { if (kind === 'cursor' && a.click !== false) ripple(); });
+  }
+}
+function ripple() {
+  if (!st.fx) return;
+  const p = toScr(ptr.x, ptr.y), d = document.createElement('div');
+  d.className = 'ripple'; d.style.left = p.x + 'px'; d.style.top = p.y + 'px';
+  $('#fx').appendChild(d); setTimeout(() => d.remove(), 760);
+}
+/* Etiquetas: texto con punto y línea guía; se quedan hasta 'nolabel' o 'clear' */
+let labels = [];
+function addLabel(r, a) {
+  if (!r) return warnMark(a);
+  const p = r.path ? r.path[0] : (r.w || r.h ? center(r) : r);
+  const el = document.createElement('div'); el.className = 'lbl'; el.textContent = a.text || '';
+  const dot = document.createElement('div'); dot.className = 'lbl-dot';
+  const box = $('#labels'); box.appendChild(dot); box.appendChild(el);
+  labels.push({ x: p.x, y: p.y, el, dot, side: a.side || 'auto', d: a.dist || 90 });
+}
+function clearLabels() { labels.forEach(l => { l.el.remove(); l.dot.remove(); }); labels = []; }
+function placeLabels() {
+  for (const l of labels) {
+    const p = toScr(l.x, l.y), w = l.el.offsetWidth, h = l.el.offsetHeight;
+    let side = l.side;
+    if (side === 'auto') side = p.x + l.d + w > W - 30 ? (p.y - l.d - h < 30 ? 'left' : 'up-left') : (p.y - l.d - h < 30 ? 'right' : 'up-right');
+    const off = { right: [l.d, -h / 2], left: [-l.d - w, -h / 2], up: [-w / 2, -l.d - h], down: [-w / 2, l.d],
+      'up-right': [l.d * .7, -l.d * .7 - h], 'up-left': [-l.d * .7 - w, -l.d * .7 - h] }[side] || [l.d, -h / 2];
+    const lx = clamp(p.x + off[0], 10, W - w - 10), ly = clamp(p.y + off[1], 10, H - h - 10);
+    l.el.style.left = lx + 'px'; l.el.style.top = ly + 'px'; l.dot.style.transform = `translate(${p.x}px,${p.y}px)`;
+    l.el.style.opacity = l.dot.style.opacity = st.fx ? 1 : 0;
+    if (st.fx) {   // línea guía del punto al borde más cercano de la etiqueta
+      const ex = clamp(p.x, lx, lx + w), ey = clamp(p.y, ly, ly + h);
+      tctx.strokeStyle = 'rgba(0,0,0,.45)'; tctx.lineWidth = 7; tctx.beginPath(); tctx.moveTo(p.x, p.y); tctx.lineTo(ex, ey); tctx.stroke();
+      tctx.strokeStyle = '#F8AE15'; tctx.lineWidth = 4; tctx.beginPath(); tctx.moveTo(p.x, p.y); tctx.lineTo(ex, ey); tctx.stroke();
+    }
+  }
+}
+function clearFx(keepZoom) {
+  clearLabels();
+  spot.target = null; ptr.vis = false; ptr.anim = null; pts = [];
+  laserEl.style.opacity = 0; cursorEl.style.opacity = 0; ptr.kind = null;
+  if (!keepZoom) setZoom(null);
+}
+function warnMark(a) { console.warn('No pude ubicar la marca', st.i + 1, a); }
+function doActs(acts) {
+  for (const a of acts) {
+    switch (a.fx) {
+      case 'clear': clearFx(false); break;
+      case 'label': addLabel(resolve(a), a); break;
+      case 'nolabel': clearLabels(); break;
+      case 'unzoom': setZoom(null); break;
+      case 'nospot': spot.target = null; break;
+      case 'hide': ptr.vis = false; ptr.anim = null; laserEl.style.opacity = 0; cursorEl.style.opacity = 0; ptr.kind = null; break;
+      case 'spot': { const r = resolve(a); r ? setSpot(r, a) : warnMark(a); break; }
+      case 'zoom': { const r = resolve(a); r ? setZoom(r, a) : warnMark(a); break; }
+      case 'laser': case 'cursor': point(a.fx, a); break;
+      default: console.warn('Efecto desconocido', a.fx);
+    }
+  }
+}
+
+/* ---------- Bucle de animación (cámara, foco, puntero y estela sincronizados) ---------- */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt / .17);
+  cam.s += (cam.ts - cam.s) * k; cam.x += (cam.tx - cam.x) * k; cam.y += (cam.ty - cam.y) * k;
+  camera.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+  // foco: se suaviza en coordenadas del lienzo y se proyecta con la cámara actual (así acompaña al zoom)
+  const t = spot.target;
+  if (t) {
+    if (spot.snap) { Object.assign(spot, { x: t.x, y: t.y, w: t.w, h: t.h, ro: t.round ? 1 : 0 }); spot.snap = false; }
+    else { spot.x += (t.x - spot.x) * k; spot.y += (t.y - spot.y) * k; spot.w += (t.w - spot.w) * k; spot.h += (t.h - spot.h) * k; spot.ro += ((t.round ? 1 : 0) - spot.ro) * k; }
+  }
+  spot.op += (((t && st.fx) ? 1 : 0) - spot.op) * (reduce ? 1 : 1 - Math.exp(-dt / .12));
+  if (spot.op < .003) spot.op = 0;
+  const sp0 = toScr(spot.x, spot.y), sw = spot.w * cam.s, sh = spot.h * cam.s;
+  spotEl.style.opacity = spot.op.toFixed(3);
+  spotEl.style.transform = `translate(${sp0.x - 5}px,${sp0.y - 5}px)`;
+  spotEl.style.width = (sw + 10) + 'px'; spotEl.style.height = (sh + 10) + 'px';
+  // redondo = elipse (círculo si es cuadrado); si no, esquinas de 18 px
+  const ro = spot.ro || 0;
+  spotEl.style.borderRadius = `${(ro * 50 + (1 - ro) * 23 / Math.max(1, sw + 10) * 100).toFixed(2)}% / ${(ro * 50 + (1 - ro) * 23 / Math.max(1, sh + 10) * 100).toFixed(2)}%`;
+  // puntero
+  const A = ptr.anim;
+  if (A) {
+    const f = clamp((now - A.t0) / A.dur, 0, 1), d = A.fn(f) * A.total;
+    let i = 1; while (i < A.cum.length - 1 && A.cum[i] < d) i++;
+    const seg = (A.cum[i] - A.cum[i - 1]) || 1, u = clamp((d - A.cum[i - 1]) / seg, 0, 1);
+    ptr.x = A.points[i - 1].x + (A.points[i].x - A.points[i - 1].x) * u;
+    ptr.y = A.points[i - 1].y + (A.points[i].y - A.points[i - 1].y) * u;
+    if (f >= 1) { ptr.anim = null; A.done && A.done(); }
+  }
+  const sp = toScr(ptr.x, ptr.y);
+  laserEl.style.transform = `translate(${sp.x}px,${sp.y}px)`;
+  cursorEl.style.transform = `translate(${sp.x - 4}px,${sp.y - 2}px)`;
+  // estela del láser
+  tctx.clearRect(0, 0, W, H);
+  if (ptr.vis && ptr.kind === 'laser' && st.fx) {
+    const lp = pts[pts.length - 1];
+    if (!lp || Math.hypot(lp.x - sp.x, lp.y - sp.y) > .8) pts.push({ x: sp.x, y: sp.y, t: now });
+  }
+  placeLabels();
+  while (pts.length && now - pts[0].t > 520) pts.shift();
+  if (pts.length > 1) {
+    tctx.lineCap = 'round'; tctx.lineJoin = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const age = (now - pts[i].t) / 520;
+      tctx.strokeStyle = `rgba(229,39,36,${(1 - age) * .75})`; tctx.lineWidth = 14 * (1 - age) + 2;
+      tctx.beginPath(); tctx.moveTo(pts[i - 1].x, pts[i - 1].y); tctx.lineTo(pts[i].x, pts[i].y); tctx.stroke();
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Subtítulos con la palabra que suena resaltada ---------- */
+let subTok = [], subCur = -1;
+const normW = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ]/g, '');
+function showSub(text, force) {
+  subCur = -1; subTok = [];
+  if (!text || !(st.subs || force)) { subsEl.textContent = ''; return; }
+  subsEl.textContent = '';
+  const re = /\S+/g; let m, last = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) subsEl.appendChild(document.createTextNode(text.slice(last, m.index)));
+    const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = m[0]; subsEl.appendChild(sp);
+    subTok.push({ el: sp, a: m.index, n: normW(m[0]) }); last = re.lastIndex;
+  }
+  if (last < text.length) subsEl.appendChild(document.createTextNode(text.slice(last)));
+}
+function hiTok(k) {
+  if (!subTok.length) return;
+  k = clamp(k, 0, subTok.length - 1); if (k === subCur) return;
+  if (subCur >= 0) subTok[subCur].el.classList.remove('on');
+  subCur = k; subTok[k].el.classList.add('on');
+}
+// f = fracción del texto ya dicho (por caracteres): para la voz del navegador o sin voz
+function hiFrac(f) {
+  if (!subTok.length) return;
+  const L = subTok[subTok.length - 1].a + 1, c = clamp(f, 0, 1) * L; let k = 0;
+  while (k + 1 < subTok.length && subTok[k + 1].a <= c) k++;
+  hiTok(k);
+}
+// Une las palabras que dice el audio (con su tiempo) con las palabras del subtítulo
+function alignWords(words) {
+  const out = []; let j = 0;
+  for (const [t, w] of words || []) {
+    const n = normW(w); if (!n) continue;
+    let k = -1;
+    for (let d = 0; d < 4 && j + d < subTok.length && k < 0; d++) if (subTok[j + d].n === n) k = j + d;
+    for (let d = 0; d < 3 && j + d < subTok.length && k < 0; d++) { const tn = subTok[j + d].n; if (tn.length >= 3 && n.length >= 3 && (tn.startsWith(n) || n.startsWith(tn))) k = j + d; }
+    if (k < 0) continue;
+    out.push([t, k]); j = k + 1;
+  }
+  return out;
+}
+
+/* ---------- Voz ---------- */
+const synth = window.speechSynthesis || null;
+let voices = [], voice = null, voiceOn = store.get('voiceOn', true), boundaryOK = false, voiceBroken = false;
+let cps = store.get('cps', 14), run = 0, sid = 0, curTimer = null, watchdog = null, autoTimer = null, gapTimer = null;
+const keep = [];
+const langPre = (T.lang || 'es').slice(0, 2).toLowerCase();
+function rankVoice(v) {
+  let r = 0; const n = v.name.toLowerCase(), l = v.lang.toLowerCase();
+  if (/natural|neural|online/.test(n)) r += 40;
+  if (/google/.test(n)) r += 25;
+  if ((T.langPref || []).some(p => l.replace('_', '-') === p.toLowerCase())) r += 15;
+  if (v.localService === false) r += 3;
+  return r;
+}
+// Voz grabada (opcional): T.audio = { name, clips: { fnv(texto hablado): 'data:audio/mpeg;base64,...' } }.
+// La genera herramientas/voz_edge.py; si falta un clip, esa frase usa la voz del navegador.
+const AUD = T.audio && T.audio.clips && Object.keys(T.audio.clips).length ? T.audio : null;
+const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+let audioOn = !!AUD && store.get('audioOn', true), curAudio = null;
+const audioFor = spoken => (AUD && audioOn && AUD.clips[fnv(spoken)]) || null;
+function loadVoices() {
+  voices = synth ? synth.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith(langPre)).sort((a, b) => rankVoice(b) - rankVoice(a)) : [];
+  const sel = $('#selVoice'), saved = store.get('voice', '');
+  sel.innerHTML = '';
+  if (AUD) { const o = document.createElement('option'); o.value = '__rec__'; o.textContent = AUD.name + ' (grabada)'; sel.appendChild(o); }
+  for (const v of voices) { const o = document.createElement('option'); o.value = v.voiceURI; o.textContent = v.name.replace(/^Microsoft |^Google /, '') + ' (' + v.lang + ')'; sel.appendChild(o); }
+  const o = document.createElement('option'); o.value = ''; o.textContent = 'Sin voz (solo subtítulos)'; sel.appendChild(o);
+  voice = voices.find(v => v.voiceURI === saved) || voices[0] || null;
+  sel.value = audioOn ? '__rec__' : voiceOn && voice ? voice.voiceURI : '';
+  $('#voiceInfo').innerHTML = AUD ? 'Voz: ' + AUD.name + ', grabada en la clase: suena igual en cualquier navegador.'
+    : !synth ? '<span class="warn">Este navegador no tiene síntesis de voz: la clase avanzará con subtítulos.</span>'
+    : voices.length ? 'Voz: ' + voices[0].name + '. Puedes cambiarla en la barra; Chrome y Edge tienen las voces más naturales.'
+    : '<span class="warn">No encontré voces en español en este navegador. Prueba con Chrome o Edge, o sigue con subtítulos.</span>';
+}
+if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; } else loadVoices();
+const useVoice = () => synth && voice && voiceOn && !voiceBroken;
+
+let fails = 0, needSettle = false;
+const busy = () => synth && (synth.speaking || synth.pending);
+function stop() {
+  run++; sid++;
+  clearInterval(curTimer); clearTimeout(watchdog); clearTimeout(autoTimer); clearTimeout(gapTimer);
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  if (busy()) { synth.cancel(); needSettle = true; }
+}
+// Chrome descarta una frase si se habla justo después de cancel(): se espera a que la voz quede libre
+function whenIdle(tok, fn, tries = 0) {
+  if (tok !== run) return;
+  if (busy() && tries < 12) { if (tries === 0) synth.cancel(); gapTimer = setTimeout(() => whenIdle(tok, fn, tries + 1), 60); return; }
+  const d = needSettle ? 220 : 0; needSettle = false;
+  gapTimer = setTimeout(() => { if (tok === run) fn(); }, d);
+}
+function playFrom(k) { stop(); const tok = run; whenIdle(tok, () => speakSeg(tok, k)); }
+function speakSeg(tok, k, attempt = 0) {
+  if (tok !== run) return;
+  const S = SL[st.i];
+  if (k >= S.segs.length) return slideEnd(tok);
+  st.seg = k; const seg = S.segs[k];
+  showSub(seg.text);
+  updProg();
+  const spoken = speakable(seg.text), L = Math.max(1, spoken.length);
+  const pend = seg.marks.filter(m => attempt === 0 || m.frac > 0);   // en un reintento no se repiten las del inicio
+  const fire = f => { while (pend.length && pend[0].frac <= f + 1e-9) doActs(pend.shift().acts); };
+  fire(0);
+  const my = ++sid; let t0 = 0;
+  const done = () => {
+    if (tok !== run || my !== sid) return;
+    clearInterval(curTimer); clearTimeout(watchdog); fire(1);
+    gapTimer = setTimeout(() => speakSeg(tok, k + 1), /[.!?…]$/.test(seg.text) ? 260 : 120);
+  };
+  const silent = () => {   // sin voz: avanza con subtítulos al ritmo estimado de lectura
+    const dur = L / (cps * st.rate) * 1000 + 500; t0 = performance.now();
+    showSub(seg.text, true);
+    curTimer = setInterval(() => { const f = (performance.now() - t0) / dur; fire(f); hiFrac(f); if (f >= 1) done(); }, 60);
+  };
+  if (!spoken) return done();
+  const clip = audioFor(spoken);
+  if (clip) {   // voz grabada: las marcas siguen al tiempo del audio
+    const a = new Audio(clip); curAudio = a; a.playbackRate = st.rate; a.preservesPitch = true;
+    const lost = () => { if (my !== sid) return; clearInterval(curTimer); if (curAudio === a) curAudio = null; silent(); };
+    a.onended = () => { if (my !== sid) return; if (curAudio === a) curAudio = null; done(); };
+    a.onerror = lost;
+    a.play().then(() => {
+      if (my !== sid) { a.pause(); return; }
+      const al = alignWords((AUD.words || {})[fnv(spoken)]); let wi = 0;
+      curTimer = setInterval(() => {
+        if (my !== sid || !a.duration) return;
+        const ct = a.currentTime; fire(ct / a.duration);
+        if (al.length) { while (wi < al.length && al[wi][0] <= ct + 0.04) hiTok(al[wi++][1]); } else hiFrac(ct / a.duration);
+      }, 40);
+    }).catch(err => { if (err && err.name === 'NotAllowedError') { if (curAudio === a) curAudio = null; needGesture(); } else lost(); });
+    return;
+  }
+  if (!useVoice()) return silent();
+  const fail = why => {
+    if (tok !== run || my !== sid || t0) return;
+    sid++; clearTimeout(watchdog); if (busy()) synth.cancel(); needSettle = true;
+    fails++; console.warn('La voz no arrancó (' + why + '), intento ' + (attempt + 1));
+    if (attempt < 2) { whenIdle(tok, () => speakSeg(tok, k, attempt + 1)); return; }
+    // tres intentos fallidos: esta frase va con subtítulos; la siguiente vuelve a probar la voz
+    if (fails >= 9 && !voiceBroken) { voiceBroken = true; note('La voz no responde. Sigo con subtítulos; al cambiar de diapositiva o de voz vuelvo a intentarlo.'); }
+    const my2 = ++sid; const dur = L / (cps * st.rate) * 1000 + 500; const t1 = performance.now();
+    showSub(seg.text, true);
+    curTimer = setInterval(() => { if (my2 !== sid) return; const f = (performance.now() - t1) / dur; fire(f); hiFrac(f); if (f >= 1) { clearInterval(curTimer); fire(1); gapTimer = setTimeout(() => speakSeg(tok, k + 1), 200); } }, 60);
+  };
+  const u = new SpeechSynthesisUtterance(spoken); keep.push(u); if (keep.length > 8) keep.shift();
+  u.voice = voice; u.lang = voice.lang; u.rate = st.rate;
+  u.onstart = () => {
+    if (my !== sid) return; t0 = performance.now(); clearTimeout(watchdog); fails = 0;
+    curTimer = setInterval(() => { if (!boundaryOK) { const f = (performance.now() - t0) / 1000 * cps * st.rate / L; fire(f); hiFrac(f); } }, 60);
+    // si la voz se queda colgada a mitad de frase, se sigue adelante
+    watchdog = setTimeout(() => { if (my === sid && tok === run) { synth.cancel(); needSettle = true; done(); } }, L / (cps * st.rate) * 3000 + 6000);
+  };
+  u.onboundary = e => { if (my !== sid) return; if (e.charIndex > 0) boundaryOK = true; fire(e.charIndex / L); hiFrac(e.charIndex / L); };
+  u.onend = () => {
+    if (my !== sid) return;
+    if (!t0) return fail('terminó sin empezar');
+    const sec = (performance.now() - t0) / 1000;
+    if (sec > 1.2) { cps = clamp(cps * .7 + (L / sec / st.rate) * .3, 8, 26); store.set('cps', cps); }
+    done();
+  };
+  u.onerror = e => {
+    if (my !== sid || e.error === 'interrupted' || e.error === 'canceled') return;
+    if (e.error === 'not-allowed') { clearTimeout(watchdog); return needGesture(); }
+    if (!t0) return fail(e.error);
+    done();
+  };
+  if (synth.paused) synth.resume();
+  synth.speak(u);
+  watchdog = setTimeout(() => fail('sin respuesta'), 2500);
+}
+function slideEnd(tok) {
+  st.ended = true; updProg(); updPlay();
+  if (st.mode === 'auto' && st.i < N - 1) {
+    autoTimer = setTimeout(() => { if (tok === run && st.playing) go(st.i + 1); }, T.autoDelay || 1600);
+  } else if (st.i < N - 1) { hintEl.hidden = false; }
+  else if (st.mode === 'auto' && T.siguiente && T.siguiente.clase) {   // v3: al terminar la clase pasa sola a la siguiente
+    note('Siguiente clase: ' + (T.siguiente.titulo || ''));
+    autoTimer = setTimeout(() => { if (tok === run && st.playing) irClase(T.siguiente, true); }, (T.autoDelay || 1600) + 1400);
+  }
+  else { st.playing = false; updPlay(); subsEl.textContent = ''; note('Fin de la presentación.'); }
+}
+// v3: Anterior en la primera diapositiva y Siguiente en la última llevan a la clase vecina del índice.
+// Si la clase venía sonando, la siguiente sigue sonando; si estaba en pausa, se abre en pausa.
+function irClase(dest, seguir) {
+  if (!dest || !dest.url) return false;
+  try { sessionStorage.setItem('parlante:seguir', seguir ? '1' : '0'); } catch (e) {}
+  stop(); location.href = dest.url; return true;
+}
+function siguiente() { if (st.i >= N - 1 && irClase(T.siguiente, st.playing)) return; go(st.i + 1); }
+function anterior() { if (st.i <= 0 && irClase(T.anterior, st.playing)) return; go(st.i - 1); }
+function note(msg) { noteEl.textContent = msg; noteEl.hidden = false; clearTimeout(note.t); note.t = setTimeout(() => noteEl.hidden = true, 5000); }
+
+/* ---------- Navegación ---------- */
+let navTok = 0;
+const decodeAll = el => Promise.race([Promise.all([...el.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))), wait(2500)]);
+async function render(i) {
+  slideBox.classList.add('out');
+  await wait(reduce ? 0 : 270);
+  slideBox.innerHTML = SL[i].html;
+  secEl = slideBox.querySelector('section') || slideBox;
+  await decodeAll(secEl);
+  try { await Promise.race([document.fonts.ready, wait(1500)]); } catch (e) {}
+  slideBox.classList.remove('out');
+}
+async function go(i) {
+  i = clamp(i, 0, N - 1);
+  stop(); clearFx(false); subsEl.textContent = ''; hintEl.hidden = true;
+  st.i = i; st.seg = 0; st.ended = false; voiceBroken = false; fails = 0; updUI();
+  try { history.replaceState(null, '', '#' + SL[i].id); } catch (e) {}
+  const tok = ++navTok;
+  await render(i);
+  if (tok !== navTok) return;
+  if (st.playing) { await wait(380); if (tok === navTok && st.playing) playFrom(0); }
+}
+function togglePlay() {
+  if (st.playing) { st.playing = false; stop(); updPlay(); return; }
+  st.playing = true; updPlay(); hintEl.hidden = true; $('#gate').hidden = true;
+  if (st.ended) { st.i < N - 1 ? go(st.i + 1) : go(0); } else playFrom(st.seg);
+}
+function setMode(m) {
+  st.mode = m; store.set('mode', m);
+  $('#mAuto').setAttribute('aria-pressed', m === 'auto'); $('#mMan').setAttribute('aria-pressed', m === 'manual');
+  if (m === 'auto' && st.ended && st.playing && st.i < N - 1) { hintEl.hidden = true; go(st.i + 1); }
+}
+function updPlay() {
+  $('#playIco').setAttribute('d', st.playing && !st.ended ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z');
+  $('#bPlay').setAttribute('aria-label', st.playing && !st.ended ? 'Pausar' : 'Reproducir');
+}
+function updProg() {
+  const S = SL[st.i], f = st.ended ? 1 : st.seg / Math.max(1, S.segs.length);
+  $('#iP').style.width = ((st.i + f) / N * 100).toFixed(2) + '%';
+}
+function updUI() {
+  $('#iN').textContent = (st.i + 1) + ' / ' + N;
+  $('#iT').textContent = SL[st.i].title || '';
+  $('#selSlide').value = String(st.i);
+  updProg(); updPlay();
+}
+
+/* ---------- Controles ---------- */
+const sSel = $('#selSlide');
+SL.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + ' · ' + (s.title || s.id); sSel.appendChild(o); });
+sSel.onchange = () => go(+sSel.value);
+$('#bPrev').onclick = anterior;
+$('#bNext').onclick = siguiente;
+$('#bPlay').onclick = togglePlay;
+$('#bAgain').onclick = () => { st.playing = true; go(st.i); };
+hintEl.onclick = () => { st.playing = true; go(st.i + 1); };
+$('#mAuto').onclick = () => setMode('auto');
+$('#mMan').onclick = () => setMode('manual');
+const rSel = $('#selRate'); rSel.value = String(st.rate);
+if (rSel.value !== String(st.rate)) { const o = document.createElement('option'); o.value = String(st.rate); o.textContent = String(st.rate).replace('.', ',') + '×'; rSel.appendChild(o); rSel.value = String(st.rate); }
+rSel.onchange = () => { st.rate = +rSel.value; store.set('velocidad', st.rate); if (st.playing && !st.ended) playFrom(st.seg); };
+$('#selVoice').onchange = e => {
+  const v = e.target.value; audioOn = v === '__rec__'; store.set('audioOn', audioOn);
+  if (!audioOn) { voiceOn = !!v; store.set('voiceOn', voiceOn); }
+  if (v && !audioOn) { voice = voices.find(x => x.voiceURI === v) || voice; store.set('voice', v); voiceBroken = false; boundaryOK = false; }
+  if (st.playing && !st.ended) playFrom(st.seg);
+};
+const tog = (id, key, after) => { const b = $(id); b.setAttribute('aria-pressed', st[key]); b.onclick = () => { st[key] = !st[key]; store.set(key, st[key]); b.setAttribute('aria-pressed', st[key]); after && after(); }; };
+tog('#bCC', 'subs', () => { const S = SL[st.i]; showSub(st.playing ? (S.segs[st.seg] || {}).text || '' : ''); });
+tog('#bPtr', 'fx', () => { if (!st.fx) { laserEl.style.opacity = 0; cursorEl.style.opacity = 0; } else if (ptr.vis) showPtr(ptr.kind); });
+$('#bFull').onclick = () => {
+  try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => note('Este navegador no permite pantalla completa aquí.')); } catch (e) {}
+};
+// El navegador puede bloquear el sonido hasta el primer toque: la clase espera ese toque y sigue en automático.
+const gateEl = $('#gate');
+function needGesture() {   // v3: sin aviso emergente; si el navegador no deja sonar, queda en pausa y el estudiante pulsa ▶
+  stop(); st.playing = false; updPlay(); subsEl.textContent = '';
+}
+function unlock() {
+  if (gateEl.hidden) return;
+  gateEl.hidden = true;
+  if (synth) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }
+  st.playing = true; updPlay(); playFrom(st.seg);
+}
+gateEl.onclick = e => { e.stopPropagation(); unlock(); };
+document.addEventListener('pointerdown', e => { if (!gateEl.hidden && !e.target.closest('#bar')) unlock(); }, true);
+function begin(mode) {
+  setMode(mode); $('#start').hidden = true;
+  if (synth) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }
+  st.playing = true; updPlay(); playFrom(0);
+}
+$('#goAuto').onclick = () => begin('auto');
+$('#start').addEventListener('click', e => { if (e.target.id !== 'goAuto' && !e.target.closest('.card')) begin('auto'); });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (!gateEl.hidden && (k === 'Enter' || k === ' ')) { e.preventDefault(); unlock(); return; }
+  if (k === ' ' || k === 'k') { e.preventDefault(); togglePlay(); }
+  else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); if (st.ended) st.playing = true; siguiente(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); anterior(); }
+  else if (k === 'Home') go(0); else if (k === 'End') go(N - 1);
+  else if (k === 'r' || k === 'R') $('#bAgain').click();
+  else if (k === 'a' || k === 'A') setMode(st.mode === 'auto' ? 'manual' : 'auto');
+  else if (k === 'c' || k === 'C') $('#bCC').click();
+  else if (k === 'p' || k === 'P') $('#bPtr').click();
+  else if (k === 'f' || k === 'F') $('#bFull').click();
+});
+
+/* ---------- Arranque ---------- */
+$('#stTitle').textContent = T.title || '';
+$('#stDesc').textContent = T.description || '';
+setMode(st.mode);
+const h = decodeURIComponent((location.hash || '').slice(1));
+const startIdx = Math.max(0, SL.findIndex(s => s.id === h));
+
+/* Verificación: abre la página con #verificar para comprobar que cada marca se ubica */
+async function verify() {
+  const out = [];
+  for (let i = 0; i < N; i++) {
+    st.i = i; slideBox.innerHTML = SL[i].html; secEl = slideBox.querySelector('section') || slideBox;
+    await decodeAll(secEl);
+    let n = 0;
+    for (const g of SL[i].segs) for (const m of g.marks) for (const a of m.acts) {
+      if (['clear', 'unzoom', 'nospot', 'hide', 'nolabel'].includes(a.fx)) continue; n++;
+      const r = resolve(a);
+      if (!r) { out.push(`${i + 1} ${SL[i].id} ${m.key}: no se ubica ${JSON.stringify(a).slice(0, 90)}`); continue; }
+      const ps = r.path || [r, { x: r.x + r.w, y: r.y + r.h }];
+      if (ps.some(p => p.x < -5 || p.y < -5 || p.x > W + 5 || p.y > H + 5)) out.push(`${i + 1} ${SL[i].id} ${m.key}: fuera del lienzo`);
+      if (a.fig && isPhoto(a)) {
+        const R = figRect(a.fig), b = R && R.box;
+        if (b && ps.some(p => p.x < b.x - 4 || p.y < b.y - 4 || p.x > b.x + b.w + 4 || p.y > b.y + b.h + 4)) out.push(`${i + 1} ${SL[i].id} ${m.key}: cae en una parte recortada de la foto "${a.fig}"`);
+        if ((a.u != null && !Array.isArray(a.u) && (a.u < 0 || a.u > 1 || a.v < 0 || a.v > 1))) out.push(`${i + 1} ${SL[i].id} ${m.key}: u, v deben estar entre 0 y 1`);
+      }
+    }
+    out.push(`ok ${i + 1} ${SL[i].id}: ${SL[i].segs.length} frases, ${n} marcas`);
+  }
+  const pre = document.createElement('pre'); pre.id = 'verificacion'; pre.textContent = out.join('\n'); document.body.appendChild(pre);
+  document.title = 'VERIFICADO';
+}
+/* Gancho para autores: probar marcas desde la consola, p. ej. parlante.marca('lazo','m3') */
+window.parlante = { go, doActs, slides: SL, marca(id, key) { const S = SL.find(s => s.id === id); for (const g of S.segs) for (const m of g.marks) if (m.key === key) doActs(m.acts); } };
+/* Vista de depuración: clase.html#ver-<id> dibuja todos los objetivos de esa diapositiva numerados */
+async function showAll(id) {
+  $('#start').hidden = true; const i = SL.findIndex(s => s.id === id);
+  await go(i < 0 ? 0 : i);
+  const fx = $('#fx'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.style.cssText = 'position:absolute;inset:0'; fx.appendChild(svg);
+  for (const g of SL[st.i].segs) for (const m of g.marks) for (const a of m.acts) {
+    const r = ['clear', 'unzoom', 'nospot', 'hide', 'nolabel'].includes(a.fx) ? null : resolve(a); if (!r) continue;
+    const tag = m.key + ' ' + a.fx + (a.text ? ': ' + a.text : '');
+    if (r.path) {
+      const pl = document.createElementNS(svg.namespaceURI, 'polyline');
+      pl.setAttribute('points', r.path.map(p => p.x + ',' + p.y).join(' ')); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', '#FF2BD6'); pl.setAttribute('stroke-width', '4'); pl.setAttribute('stroke-dasharray', '10 6'); svg.appendChild(pl);
+    }
+    const q = r.path ? { x: r.path[0].x - 8, y: r.path[0].y - 8, w: 16, h: 16 } : (r.w || r.h ? r : { x: r.x - (r.r || 10), y: r.y - (r.r || 10), w: 2 * (r.r || 10), h: 2 * (r.r || 10) });
+    const d = document.createElement('div'); d.className = 'dbg'; d.style.cssText += `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;` + (r.w || r.h || r.path ? '' : 'border-radius:50%');
+    const b = document.createElement('b'); b.textContent = tag; d.appendChild(b); fx.appendChild(d);
+  }
+}
+// Arranque: la clase empieza sola, en modo automático (sin pantalla de inicio).
+if (T.indice && T.indice.url) { const a = $('#bIdx'); a.href = T.indice.url; a.hidden = false; if (T.indice.texto) { a.title = T.indice.texto; a.querySelector('span').textContent = T.indice.texto; } }
+if (h.startsWith('foto-')) { document.body.classList.add('foto'); fit(); const i = SL.findIndex(s => s.id === h.slice(5)); go(i < 0 ? 0 : i).then(() => { st.playing = false; stop(); updPlay(); document.title = 'FOTO-LISTA'; }); }
+else if (h === 'verificar') verify(); else if (h.startsWith('ver-')) showAll(h.slice(4));
+else {   // v3: espera a que el estudiante pulse ▶, salvo que venga sonando desde la clase anterior
+  let seguir = false;
+  try { seguir = sessionStorage.getItem('parlante:seguir') === '1'; sessionStorage.removeItem('parlante:seguir'); } catch (e) {}
+  setMode('auto'); st.playing = seguir; updPlay(); go(startIdx);
+}
+})();
+</script>

@@ -1,0 +1,278 @@
+[
+ [
+  "Åström",
+  "óstrom"
+ ],
+ [
+  "Hägglund",
+  "églund"
+ ],
+ [
+  "\\bFIET\\b",
+  "fiet"
+ ],
+ [
+  "\\bTT-101\\b",
+  "te te ciento uno"
+ ],
+ [
+  "«|»|\\(|\\)",
+  " "
+ ],
+ [
+  "l/min",
+  "litros por minuto"
+ ],
+ [
+  "min/repetición",
+  "minutos por repetición"
+ ],
+ [
+  "°C",
+  " grados"
+ ],
+ [
+  "±",
+  "más o menos "
+ ],
+ [
+  "−",
+  " menos "
+ ],
+ [
+  "·",
+  " por "
+ ],
+ [
+  "dE/dt",
+  "de e de te"
+ ],
+ [
+  "On/Off",
+  "on of"
+ ],
+ [
+  "4d/\\(πa\\)|4d/ πa ",
+  "cuatro de sobre pi a"
+ ],
+ [
+  "Kc′",
+  "ka ce prima"
+ ],
+ [
+  "Ti′",
+  "te i prima"
+ ],
+ [
+  "Td′",
+  "te de prima"
+ ],
+ [
+  "\\bTIC-101\\b",
+  "te i ce ciento uno"
+ ],
+ [
+  "\\bZ-N\\b",
+  "zeta ene"
+ ],
+ [
+  "\\bKc\\b",
+  "ka ce"
+ ],
+ [
+  "\\bKp\\b",
+  "ka pe"
+ ],
+ [
+  "\\bKi\\b",
+  "ka i"
+ ],
+ [
+  "\\bKd\\b",
+  "ka de"
+ ],
+ [
+  "\\bKu\\b",
+  "ka u"
+ ],
+ [
+  "\\bPu\\b",
+  "pe u"
+ ],
+ [
+  "\\bTi\\b",
+  "te i"
+ ],
+ [
+  "\\bTd\\b",
+  "te de"
+ ],
+ [
+  "\\bTt\\b",
+  "te te"
+ ],
+ [
+  "\\bEss\\b",
+  "error permanente"
+ ],
+ [
+  "\\bSP\\b",
+  "ese pe"
+ ],
+ [
+  "\\bVP\\b",
+  "uve pe"
+ ],
+ [
+  "\\bVC\\b",
+  "uve ce"
+ ],
+ [
+  "\\bEC\\b",
+  "e ce"
+ ],
+ [
+  "\\bBP\\b",
+  "be pe"
+ ],
+ [
+  "\\bBH\\b",
+  "be hache"
+ ],
+ [
+  "\\bEFC\\b",
+  "e efe ce"
+ ],
+ [
+  "\\bNC\\b",
+  "ene ce"
+ ],
+ [
+  "\\bPID\\b",
+  "pe i de"
+ ],
+ [
+  "\\bPI\\b",
+  "pe i"
+ ],
+ [
+  "\\bPD\\b",
+  "pe de"
+ ],
+ [
+  "\\bIAE\\b",
+  "i a e"
+ ],
+ [
+  "\\bISE\\b",
+  "i ese e"
+ ],
+ [
+  "\\bITAE\\b",
+  "i te a e"
+ ],
+ [
+  "\\bAWBT\\b",
+  "a uve be te"
+ ],
+ [
+  "\\bCAW\\b",
+  "ce a uve"
+ ],
+ [
+  "\\bPLC\\b",
+  "pe ele ce"
+ ],
+ [
+  "\\bPOPTM\\b",
+  "primer orden más tiempo muerto"
+ ],
+ [
+  "\\bmA\\b",
+  "miliamperios"
+ ],
+ [
+  "\\bpsi\\b",
+  "pe ese i"
+ ],
+ [
+  "\\bt0\\b|t₀",
+  "te cero"
+ ],
+ [
+  "\\bE0\\b|E₀",
+  "e cero"
+ ],
+ [
+  "\\bt = ",
+  "te igual a "
+ ],
+ [
+  "\\bP\\b",
+  "pe"
+ ],
+ [
+  "\\bD\\b",
+  "de"
+ ],
+ [
+  "\\bb\\b",
+  "be"
+ ],
+ [
+  "\\bs\\b",
+  "ese"
+ ],
+ [
+  "\\bN\\b",
+  "ene"
+ ],
+ [
+  "\\bQi\\b",
+  "cu i"
+ ],
+ [
+  "\\bmin\\b",
+  "minutos"
+ ],
+ [
+  "β",
+  "beta"
+ ],
+ [
+  "τ",
+  "tau"
+ ],
+ [
+  "θ",
+  "theta"
+ ],
+ [
+  "π",
+  "pi"
+ ],
+ [
+  "∫",
+  "integral de"
+ ],
+ [
+  "≤",
+  "menor o igual a"
+ ],
+ [
+  "(\\d),(\\d)",
+  "$1 coma $2"
+ ],
+ [
+  " = ",
+  " igual a "
+ ],
+ [
+  "\\s/\\s|/",
+  " sobre "
+ ],
+ [
+  "%",
+  " por ciento"
+ ]
+]

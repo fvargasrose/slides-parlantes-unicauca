@@ -1,0 +1,22 @@
+<section id="pd-pred" data-fondo="contenido_rojo" style="font-family:'Open Sans', Arial, sans-serif;color:#222222;padding:60px 200px 110px 128px;display:flex;flex-direction:column;gap:26px">
+<p data-aux style="font-size:26px;letter-spacing:3px;text-transform:uppercase;color:#AD0000;font-weight:700">Control PD</p>
+<h2 style="font-size:60px;font-weight:700;line-height:1.1;color:#001282">El derivativo actúa sobre el error predicho</h2>
+<div style="display:flex;gap:48px;align-items:center;flex:1;min-height:0">
+<div style="width:560px;display:flex;flex-direction:column;gap:26px">
+<div style="background:#F2F2F2;border-left:8px solid #001282;border-radius:8px;padding:16px 22px"><p style="font-family:'IBM Plex Mono', monospace;font-size:36px;line-height:1.3">EC = Kc(E + Td·dE/dt)</p><p style="font-family:'IBM Plex Mono', monospace;font-size:36px;line-height:1.3">&#160;&#160;&#160;&#160;&#160;+ b</p></div>
+<p style="font-size:36px;line-height:1.3">Predice el error <b>Td minutos adelante</b>.</p>
+<p style="font-size:36px;line-height:1.3">Si la VP se acerca al SP, el D <b>frena</b>.</p>
+</div>
+<figure style="display:flex;flex-direction:column;gap:10px"><img src="fig:pd_pred" alt="Curva de error con la tangente en el instante t0 y el error predicho Td minutos adelante" style="width:984px;height:444px;object-fit:contain;background:#FFFFFF;border:1px solid #DDDDDD;border-radius:12px"><figcaption data-aux style="font-size:24px;color:#555555">Elaboración propia con el simulador Laboratorio PID.</figcaption></figure>
+</div>
+<p data-aux style="position:absolute;left:128px;bottom:40px;width:1500px;font-size:24px;color:#555555">Instrumentación Industrial · El controlador PID · 8</p>
+<aside>La tercera inteligencia mira el futuro. El término derivativo no reacciona al valor del error, sino a su velocidad de cambio.
+
+La ley PD suma al error su derivada multiplicada por Td, el tiempo derivativo.
+
+La mejor forma de entenderlo es esta gráfica. La curva roja es el error. En el instante t0 trazamos la tangente. El término E más Td por dE/dt es el valor de esa tangente Td minutos adelante: una predicción del error. El punto verde azulado es el error predicho. El círculo vacío es el error que realmente habrá.
+
+En t0 el error está bajando rápido, porque la temperatura sube hacia el SP. La predicción dice que pronto el error será casi cero, así que el controlador empieza a frenar antes de llegar. Así se reduce el sobrepico.
+
+Si la VP baja, el D empuja. Si la VP está quieta, el D no aporta nada.</aside>
+</section>

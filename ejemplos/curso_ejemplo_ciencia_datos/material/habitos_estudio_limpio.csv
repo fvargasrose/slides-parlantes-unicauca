@@ -1,0 +1,101 @@
+id_estudiante,edad,programa_academico,municipio,horas_estudio_semana,acceso_internet,usa_plataforma_virtual,nivel_satisfaccion,promedio_parcial
+E001,17,Ingeniería Electrónica,Santander de Quilichao,8.8,No,No,alto,1.9
+E002,17,Diseño,Piendamó,13.0,Sí,Sí,alto,3.1
+E003,20,Ingeniería Civil,Patía,4.4,Sí,Sí,alto,2.9
+E004,18,Ingeniería en IA y Ciencia de Datos,Piendamó,17.6,Sí,No,medio,3.3
+E005,20,Ingeniería Electrónica,Puerto Tejada,14.6,Sí,Sí,medio,3.9
+E006,16,Ingeniería en IA y Ciencia de Datos,Patía,10.8,Sí,Sí,alto,3.0
+E007,16,Economía,Timbío,10.8,Sí,Sí,medio,2.9
+E008,17,Ingeniería Electrónica,Puerto Tejada,95.0,Sí,Sí,bajo,3.4
+E009,18,Ingeniería en IA y Ciencia de Datos,Timbío,10.9,Sí,No,alto,3.2
+E010,17,Economía,Patía,11.1,Sí,No,alto,3.5
+E011,18,Economía,Puerto Tejada,14.9,Sí,No,alto,2.9
+E012,21,Diseño,Popayán,14.1,Sí,Sí,medio,2.2
+E013,18,Ingeniería Electrónica,Santander de Quilichao,11.7,Sí,Sí,alto,3.1
+E014,19,Ingeniería Civil,Patía,11.7,Sí,Sí,alto,2.7
+E015,20,Ingeniería en IA y Ciencia de Datos,Puerto Tejada,12.6,Sí,No,medio,3.1
+E016,17,Ingeniería en IA y Ciencia de Datos,Santander de Quilichao,9.5,Sí,No,alto,3.6
+E017,16,Ingeniería en IA y Ciencia de Datos,Patía,10.4,No,Sí,alto,2.4
+E018,18,Ingeniería Electrónica,Puerto Tejada,14.2,No,No,medio,3.5
+E019,19,Diseño,Santander de Quilichao,11.5,Sí,No,medio,3.4
+E020,18,Ingeniería en IA y Ciencia de Datos,Popayán,6.5,Sí,No,medio,2.9
+E021,16,Ingeniería en IA y Ciencia de Datos,Patía,10.1,Sí,Sí,alto,3.4
+E022,19,Ingeniería Civil,Patía,14.6,No,No,medio,3.0
+E023,21,Economía,Puerto Tejada,11.1,Sí,No,alto,2.7
+E024,19,Economía,Puerto Tejada,11.4,Sí,Sí,alto,3.5
+E025,21,Diseño,Santander de Quilichao,14.6,Sí,Sí,alto,3.5
+E026,18,Economía,Patía,19.3,Sí,Sí,alto,4.2
+E027,18,Ingeniería Electrónica,Patía,9.1,Sí,No,bajo,2.9
+E028,17,Diseño,Popayán,17.4,Sí,Sí,medio,4.1
+E029,19,Ingeniería Electrónica,Santander de Quilichao,7.1,Sí,Sí,alto,2.6
+E030,19,Ingeniería Electrónica,Patía,12.7,Sí,No,medio,2.6
+E031,16,Economía,Santander de Quilichao,7.3,Sí,No,medio,1.8
+E032,21,Ingeniería Electrónica,Puerto Tejada,17.4,Sí,Sí,bajo,2.9
+E033,16,Diseño,Piendamó,15.3,Sí,No,medio,3.6
+E034,19,Ingeniería Electrónica,Santander de Quilichao,16.6,Sí,Sí,medio,2.7
+E035,17,Ingeniería en IA y Ciencia de Datos,Patía,8.5,Sí,Sí,alto,2.6
+E036,21,Ingeniería en IA y Ciencia de Datos,Timbío,14.7,Sí,Sí,medio,4.2
+E037,19,Ingeniería Electrónica,Santander de Quilichao,9.9,Sí,Sí,alto,3.3
+E038,16,Diseño,Popayán,10.2,Sí,No,bajo,3.7
+E039,16,Diseño,Santander de Quilichao,14.0,No,No,alto,2.7
+E040,17,Ingeniería en IA y Ciencia de Datos,Timbío,15.5,Sí,Sí,alto,2.2
+E041,20,Ingeniería en IA y Ciencia de Datos,Patía,12.8,Sí,Sí,medio,3.8
+E042,21,Ingeniería Electrónica,Puerto Tejada,2.0,Sí,No,medio,4.9
+E043,19,Ingeniería en IA y Ciencia de Datos,Popayán,8.7,Sí,Sí,alto,2.8
+E044,19,Ingeniería en IA y Ciencia de Datos,Popayán,17.8,Sí,No,medio,3.5
+E045,19,Ingeniería Civil,Santander de Quilichao,14.4,No,Sí,alto,2.8
+E046,18,Ingeniería Electrónica,Puerto Tejada,14.9,Sí,Sí,alto,3.9
+E047,19,Ingeniería Electrónica,Puerto Tejada,20.7,Sí,Sí,alto,4.3
+E048,18,Ingeniería en IA y Ciencia de Datos,Santander de Quilichao,8.7,Sí,Sí,alto,3.1
+E049,18,Ingeniería en IA y Ciencia de Datos,Timbío,22.2,Sí,No,medio,3.7
+E050,17,Diseño,Santander de Quilichao,24.6,Sí,Sí,alto,4.0
+E051,20,Ingeniería Electrónica,Santander de Quilichao,18.5,No,Sí,medio,3.0
+E052,20,Economía,Patía,15.3,Sí,No,medio,3.2
+E053,20,Economía,Timbío,9.3,Sí,Sí,alto,2.8
+E054,18,Ingeniería en IA y Ciencia de Datos,Timbío,16.0,Sí,Sí,bajo,2.9
+E055,18,Ingeniería Electrónica,Timbío,10.2,Sí,No,medio,3.3
+E056,18,Ingeniería Electrónica,Popayán,11.9,Sí,Sí,alto,2.4
+E057,19,Ingeniería en IA y Ciencia de Datos,Timbío,10.8,Sí,Sí,alto,2.8
+E058,20,Ingeniería en IA y Ciencia de Datos,Piendamó,13.1,Sí,No,medio,2.1
+E059,16,Diseño,Popayán,17.2,Sí,No,alto,3.6
+E060,21,Diseño,Puerto Tejada,9.8,Sí,No,alto,3.2
+E061,21,Ingeniería Electrónica,Santander de Quilichao,8.1,Sí,Sí,alto,3.0
+E062,21,Diseño,Timbío,8.0,No,Sí,medio,4.1
+E063,17,Ingeniería Electrónica,Patía,8.1,Sí,Sí,medio,3.2
+E064,18,Diseño,Puerto Tejada,6.3,Sí,Sí,bajo,2.2
+E065,19,Ingeniería en IA y Ciencia de Datos,Popayán,8.3,Sí,Sí,medio,4.0
+E066,16,Ingeniería Electrónica,Timbío,17.2,No,Sí,medio,3.0
+E067,18,Economía,Santander de Quilichao,9.6,Sí,Sí,bajo,3.2
+E068,16,Diseño,Piendamó,13.0,Sí,No,bajo,3.4
+E069,16,Ingeniería en IA y Ciencia de Datos,Popayán,7.1,Sí,Sí,medio,2.3
+E070,18,Economía,Santander de Quilichao,12.7,Sí,Sí,medio,3.7
+E071,17,Ingeniería Electrónica,Puerto Tejada,5.0,Sí,Sí,alto,2.7
+E072,16,Ingeniería Civil,Piendamó,9.2,Sí,Sí,medio,3.1
+E073,21,Diseño,Timbío,21.0,Sí,Sí,medio,3.4
+E074,16,Ingeniería Electrónica,Timbío,9.7,No,Sí,alto,3.5
+E075,17,Diseño,Piendamó,16.5,Sí,Sí,alto,3.0
+E076,17,Ingeniería Electrónica,Timbío,13.8,Sí,No,medio,2.4
+E077,19,Economía,Patía,11.4,Sí,Sí,medio,3.6
+E078,21,Economía,Santander de Quilichao,9.4,Sí,Sí,alto,2.7
+E079,16,Economía,Timbío,17.1,Sí,Sí,bajo,3.4
+E080,16,Economía,Santander de Quilichao,11.3,Sí,Sí,medio,3.9
+E081,17,Ingeniería en IA y Ciencia de Datos,Timbío,18.1,Sí,No,alto,4.0
+E082,16,Ingeniería Civil,Puerto Tejada,9.1,Sí,Sí,medio,3.1
+E083,16,Diseño,Patía,12.2,Sí,Sí,alto,3.5
+E084,21,Ingeniería Electrónica,Popayán,13.9,Sí,Sí,alto,2.8
+E085,17,Ingeniería Electrónica,Timbío,13.5,Sí,No,alto,3.5
+E086,19,Ingeniería en IA y Ciencia de Datos,Popayán,7.1,Sí,Sí,medio,3.2
+E087,21,Ingeniería en IA y Ciencia de Datos,Puerto Tejada,9.3,Sí,No,alto,3.2
+E088,20,Diseño,Timbío,11.2,Sí,Sí,alto,2.9
+E089,16,Ingeniería en IA y Ciencia de Datos,Santander de Quilichao,8.6,No,Sí,medio,1.1
+E090,18,Diseño,Santander de Quilichao,14.7,Sí,No,bajo,3.5
+E091,16,Ingeniería en IA y Ciencia de Datos,Piendamó,14.4,No,Sí,alto,3.3
+E092,21,Ingeniería Electrónica,Piendamó,4.2,Sí,Sí,medio,2.3
+E093,18,Ingeniería en IA y Ciencia de Datos,Timbío,4.8,Sí,No,medio,2.9
+E094,21,Ingeniería Civil,Popayán,6.9,Sí,Sí,medio,2.8
+E095,18,Ingeniería en IA y Ciencia de Datos,Puerto Tejada,12.5,Sí,No,medio,3.2
+E096,19,Ingeniería Electrónica,Piendamó,20.1,Sí,Sí,medio,2.9
+E097,16,Ingeniería en IA y Ciencia de Datos,Patía,10.5,Sí,Sí,medio,2.3
+E098,21,Ingeniería Electrónica,Santander de Quilichao,13.0,Sí,Sí,medio,3.3
+E099,21,Ingeniería Civil,Puerto Tejada,7.7,Sí,No,bajo,2.8
+E100,19,Ingeniería en IA y Ciencia de Datos,Patía,7.8,Sí,Sí,alto,2.8

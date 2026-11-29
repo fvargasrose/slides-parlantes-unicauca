@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.env
+node_modules/
+.wrangler/
+.claude/
+~$*
+.DS_Store
+Thumbs.db
+# material y cursos del docente: nunca se suben
+documentacion/*
+!documentacion/LEEME.md
+proyectos/*
+!proyectos/LEEME.md
+# generados en los ejemplos
+ejemplos/**/borrador/
+ejemplos/**/clase/audio/
+ejemplos/**/salida/revision/
+ejemplos/**/salida/entrega/
+ejemplos/**/revision_enviada.json
+ejemplos/**/APROBADO.json
+ejemplos/curso_ejemplo_ciencia_datos/semana3/clase/
+ejemplos/**/salida/despliegue/
